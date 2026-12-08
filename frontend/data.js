@@ -1150,6 +1150,24 @@ window.ARIKARA = {
       prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-11-11"
+    },
+    {
+      id: "ab-069",
+      slug: "static-season",
+      title: "Future Type Beat - \"Static Season\"",
+      bpm: 135,
+      key: "C major",
+      genre: "Trap",
+      tags: ["typebeat", "future", "trap", "instrumental"],
+      moods: ["urbano"],
+      cover: "./assets/covers/static-season.jpg",
+      preview: "./assets/audio/static-season-preview.mp3",
+      freeDownloadUrl: "./assets/audio/static-season-free-download.mp3",
+      youtubeId: "cW_cd_CRrFw",
+      youtubeUrl: "https://www.youtube.com/watch?v=cW_cd_CRrFw",
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
+      status: "available",
+      createdAt: "2026-11-14"
     }
   ],
   licenses: [
