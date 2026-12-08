@@ -1205,6 +1205,24 @@ window.ARIKARA = {
       prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-11-24"
+    },
+    {
+      id: "ab-072",
+      slug: "desvelo",
+      title: "Maka Type Beat - \"Desvelo\"",
+      bpm: 91,
+      key: "C major",
+      genre: "Rap Flamenco",
+      tags: ["typebeat", "maka", "flamenco", "rap", "instrumental"],
+      moods: ["melódico"],
+      cover: "./assets/covers/desvelo.jpg",
+      preview: "./assets/audio/desvelo-preview.mp3",
+      freeDownloadUrl: "./assets/audio/desvelo-free-download.mp3",
+      youtubeId: "HbHsPe90upk",
+      youtubeUrl: "https://www.youtube.com/watch?v=HbHsPe90upk",
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
+      status: "available",
+      createdAt: "2026-11-27"
     }
   ],
   licenses: [
