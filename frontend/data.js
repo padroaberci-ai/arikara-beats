@@ -1132,6 +1132,24 @@ window.ARIKARA = {
       prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-11-06"
+    },
+    {
+      id: "ab-068",
+      slug: "polarizado",
+      title: "Cris MJ Type Beat - \"Polarizado\"",
+      bpm: 100,
+      key: "Bb minor",
+      genre: "Reggaeton",
+      tags: ["typebeat", "crismj", "reggaeton", "instrumental"],
+      moods: ["urbano"],
+      cover: "./assets/covers/polarizado.jpg",
+      preview: "./assets/audio/polarizado-preview.mp3",
+      freeDownloadUrl: "./assets/audio/polarizado-free-download.mp3",
+      youtubeId: "TZ1zMMqjxLA",
+      youtubeUrl: "https://www.youtube.com/watch?v=TZ1zMMqjxLA",
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
+      status: "available",
+      createdAt: "2026-11-11"
     }
   ],
   licenses: [
