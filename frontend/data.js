@@ -15,6 +15,7 @@ window.ARIKARA = {
     "Guitar Rap",
     "Melodic Trap",
     "Rap Flamenco",
+    "R&B Trap",
     "Reggaeton",
     "Spanish Guitar Drill",
     "Trap",
@@ -1186,6 +1187,24 @@ window.ARIKARA = {
       prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-11-18"
+    },
+    {
+      id: "ab-071",
+      slug: "soft-damage",
+      title: "Lithe Type Beat - \"Soft Damage\"",
+      bpm: 71,
+      key: "F# major",
+      genre: "R&B Trap",
+      tags: ["typebeat", "lithe", "r&b", "trap", "instrumental"],
+      moods: ["melódico"],
+      cover: "./assets/covers/soft-damage.jpg",
+      preview: "./assets/audio/soft-damage-preview.mp3",
+      freeDownloadUrl: "./assets/audio/soft-damage-free-download.mp3",
+      youtubeId: "TQx65C2cucM",
+      youtubeUrl: "https://www.youtube.com/watch?v=TQx65C2cucM",
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
+      status: "available",
+      createdAt: "2026-11-24"
     }
   ],
   licenses: [
