@@ -1114,6 +1114,24 @@ window.ARIKARA = {
       prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-11-03T21:35:00"
+    },
+    {
+      id: "ab-067",
+      slug: "casablanca",
+      title: "Morad Type Beat - \"Casablanca\"",
+      bpm: 65,
+      key: "C# major",
+      genre: "Afro Trap",
+      tags: ["typebeat", "morad", "afrotrap", "melódico", "instrumental"],
+      moods: ["melódico"],
+      cover: "./assets/covers/casablanca.jpg",
+      preview: "./assets/audio/casablanca-preview.mp3",
+      freeDownloadUrl: "./assets/audio/casablanca-free-download.mp3",
+      youtubeId: "zjz7him-ZgM",
+      youtubeUrl: "https://www.youtube.com/watch?v=zjz7him-ZgM",
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
+      status: "available",
+      createdAt: "2026-11-06"
     }
   ],
   licenses: [
