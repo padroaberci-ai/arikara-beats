@@ -2026,7 +2026,7 @@
       if(!lic) return;
       const priceLabel = lic.priceLabel || fmtEUR(beat.prices[selected]);
       if(lic.id === 'exclusive'){
-        addBtn.textContent = `Consultar Exclusive · ${lic.priceLabel || 'desde 299,99 EUR'}`;
+        addBtn.textContent = `Consultar Exclusive · ${lic.priceLabel || `Desde ${fmtEUR(lic.price)}`}`;
       }else{
         addBtn.textContent = `Añadir ${lic.name} · ${fmtEUR(beat.prices[selected])}`;
       }

@@ -77,7 +77,7 @@ try {
   assert.deepEqual(first, retry);
   assert.equal(first[0], 200);
   const [, receipt] = first;
-  assert.equal(receipt.total, 29.99);
+  assert.equal(receipt.total, 19.99);
   assert.match(receipt.orderId, /^ARK-T-[A-F0-9]{20}$/);
   assert.equal(receipt.orderId, pending.orderId);
   assert.equal(receipt.emailSent, true);
@@ -100,7 +100,7 @@ try {
     items: [{ beatId: 'ab-002', license: 'premium' }, { beatId: 'ab-003', license: 'basic' }]
   });
   assert.equal(packStatus, 200);
-  assert.equal(pack.total, 102.48);
+  assert.equal(pack.total, 74.98);
   assert.notEqual(pack.orderId, receipt.orderId);
   assert.match(messages.get(`bank-transfer/${pack.orderId}/internal`).text, /Premium/);
   assert.equal(messages.size, 4);

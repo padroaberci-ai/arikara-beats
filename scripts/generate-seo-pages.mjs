@@ -78,8 +78,8 @@ const offerList = (beat, canonical) => {
   return ({
   '@type': 'AggregateOffer',
   priceCurrency: 'EUR',
-  lowPrice: beat.prices?.basic || 29.99,
-  highPrice: beat.prices?.premium || 79.99,
+  lowPrice: beat.prices?.basic ?? licenses.find((license) => license.id === 'basic')?.price,
+  highPrice: beat.prices?.premium ?? licenses.find((license) => license.id === 'premium')?.price,
   offerCount: purchasable.length,
   availability: beat.status === 'available' ? 'https://schema.org/InStock' : 'https://schema.org/SoldOut',
   offers: purchasable.map((license) => ({
@@ -196,8 +196,8 @@ ${robots ? `  <meta name="robots" content="${escapeHtml(robots)}" />` : ''}
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Spectral:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="${prefix}style.css?v=20260916-webview1" />
-  <script src="${prefix}data.js?v=20260916-webview1" defer></script>
-  <script src="${prefix}app.js?v=20260916-webview1" defer></script>
+  <script src="${prefix}data.js?v=20261208-precios" defer></script>
+  <script src="${prefix}app.js?v=20261208-precios" defer></script>
 </head>`;
 
 const licenseHint = (id) => ({
@@ -228,7 +228,7 @@ const beatCard = (beat, prefix = '../../') => {
   const availability = isSold
     ? '<div class="seo-card__availability seo-card__availability--sold"><span class="badge badge--status-sold">Vendido</span><span class="seo-card__availability-note">Licencia Exclusive vendida</span></div>'
     : `<span class="badge ${statusClass}">${status}</span>`;
-  const price = beat.prices?.basic || 29.99;
+  const price = beat.prices?.basic ?? licenses.find((license) => license.id === 'basic')?.price;
   const href = beatHref(beat, prefix);
   const similarHref = `${prefix}?q=${encodeURIComponent(titleParts(beat.title).artist)}&exclude=${encodeURIComponent(beat.slug)}`;
   const freeDownload = beat.status === 'available' && beat.freeDownload !== false && beat.freeDownloadUrl

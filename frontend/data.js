@@ -35,7 +35,7 @@ window.ARIKARA = {
       preview: "./assets/audio/costa-del-sol-preview.mp3",
       youtubeId: "tKpW2l0DGiM",
       youtubeUrl: "https://www.youtube.com/watch?v=tKpW2l0DGiM",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "sold",
       createdAt: "2026-02-03"
     },
@@ -53,7 +53,7 @@ window.ARIKARA = {
       freeDownloadUrl: "./assets/audio/luna-mora-free-download.mp3",
       youtubeId: "jDTH3npXIA8",
       youtubeUrl: "https://www.youtube.com/watch?v=jDTH3npXIA8",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-02-06"
     },
@@ -71,7 +71,7 @@ window.ARIKARA = {
       freeDownloadUrl: "./assets/audio/feria-y-oro-free-download.mp3",
       youtubeId: "dHowF8_9nhs",
       youtubeUrl: "https://www.youtube.com/watch?v=dHowF8_9nhs",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-02-10"
     },
@@ -89,7 +89,7 @@ window.ARIKARA = {
       freeDownloadUrl: "./assets/audio/la-calle-mi-casa-free-download.mp3",
       youtubeId: "PejQyf0S3JY",
       youtubeUrl: "https://www.youtube.com/watch?v=PejQyf0S3JY",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-02-11"
     },
@@ -107,7 +107,7 @@ window.ARIKARA = {
       freeDownloadUrl: "./assets/audio/la-fe-free-download.mp3",
       youtubeId: "-7lTZCRob6g",
       youtubeUrl: "https://www.youtube.com/watch?v=-7lTZCRob6g",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-04-03"
     },
@@ -122,7 +122,7 @@ window.ARIKARA = {
       moods: ["dinámico", "callejero", "contundente"],
       cover: "./assets/covers/grilletes.jpg",
       preview: "./assets/audio/grilletes-preview.mp3",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "sold",
       createdAt: "2026-04-03"
     },
@@ -140,7 +140,7 @@ window.ARIKARA = {
       freeDownloadUrl: "./assets/audio/crecen-free-download.mp3",
       youtubeId: "Npir_AEZ1D0",
       youtubeUrl: "https://www.youtube.com/watch?v=Npir_AEZ1D0",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-04-03"
     },
@@ -158,7 +158,7 @@ window.ARIKARA = {
       freeDownloadUrl: "./assets/audio/pechera-free-download.mp3",
       youtubeId: "04bG8aSeBdg",
       youtubeUrl: "https://www.youtube.com/watch?v=04bG8aSeBdg",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-04-03"
     },
@@ -176,7 +176,7 @@ window.ARIKARA = {
       freeDownloadUrl: "./assets/audio/impala-free-download.mp3",
       youtubeId: "335EdLkZCkM",
       youtubeUrl: "https://www.youtube.com/watch?v=335EdLkZCkM",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-04-03"
     },
@@ -194,7 +194,7 @@ window.ARIKARA = {
       freeDownloadUrl: "./assets/audio/fatiga-free-download.mp3",
       youtubeId: "cOKnbRs0wo8",
       youtubeUrl: "https://www.youtube.com/watch?v=cOKnbRs0wo8",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-04-03"
     },
@@ -212,7 +212,7 @@ window.ARIKARA = {
       freeDownloadUrl: "./assets/audio/pole-position-free-download.mp3",
       youtubeId: "Gp44PZRHh8g",
       youtubeUrl: "https://www.youtube.com/watch?v=Gp44PZRHh8g",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-04-03"
     },
@@ -230,7 +230,7 @@ window.ARIKARA = {
       freeDownloadUrl: "./assets/audio/habibi-free-download.mp3",
       youtubeId: "fUY-RLyuo3s",
       youtubeUrl: "https://www.youtube.com/watch?v=fUY-RLyuo3s",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-04-03"
     },
@@ -248,7 +248,7 @@ window.ARIKARA = {
       freeDownloadUrl: "./assets/audio/jungla-de-plata-free-download.mp3",
       youtubeId: "KZHiQaA1Eb8",
       youtubeUrl: "https://www.youtube.com/watch?v=KZHiQaA1Eb8",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-04-03"
     },
@@ -266,7 +266,7 @@ window.ARIKARA = {
       freeDownloadUrl: "./assets/audio/el-bloque-free-download.mp3",
       youtubeId: "o7tVVzidlyg",
       youtubeUrl: "https://www.youtube.com/watch?v=o7tVVzidlyg",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-04-22"
     },
@@ -284,7 +284,7 @@ window.ARIKARA = {
       freeDownloadUrl: "./assets/audio/sin-matricula-free-download.mp3",
       youtubeId: "cAsT1UW4HsU",
       youtubeUrl: "https://www.youtube.com/watch?v=cAsT1UW4HsU",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-04-22"
     },
@@ -302,7 +302,7 @@ window.ARIKARA = {
       freeDownloadUrl: "./assets/audio/digital-drama-free-download.mp3",
       youtubeId: "4fiUB0u0FM8",
       youtubeUrl: "https://www.youtube.com/watch?v=4fiUB0u0FM8",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-04-22"
     },
@@ -320,7 +320,7 @@ window.ARIKARA = {
       freeDownloadUrl: "./assets/audio/sauvignon-free-download.mp3",
       youtubeId: "p-TWzSGjXkI",
       youtubeUrl: "https://www.youtube.com/watch?v=p-TWzSGjXkI",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-04-22"
     },
@@ -338,7 +338,7 @@ window.ARIKARA = {
       freeDownloadUrl: "./assets/audio/vandalia-drive-free-download.mp3",
       youtubeId: "gQjz2ovRemA",
       youtubeUrl: "https://www.youtube.com/watch?v=gQjz2ovRemA",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-04-22"
     },
@@ -356,7 +356,7 @@ window.ARIKARA = {
       freeDownloadUrl: "./assets/audio/azahar-free-download.mp3",
       youtubeId: "-6QHZ_fMEf8",
       youtubeUrl: "https://www.youtube.com/watch?v=-6QHZ_fMEf8",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-04-22"
     },
@@ -373,7 +373,7 @@ window.ARIKARA = {
       preview: "./assets/audio/night-dynamics-preview.mp3",
       youtubeId: "B7Vio3s3Z5Q",
       youtubeUrl: "https://www.youtube.com/watch?v=B7Vio3s3Z5Q",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "sold",
       createdAt: "2026-05-17T10:00:00"
     },
@@ -391,7 +391,7 @@ window.ARIKARA = {
       freeDownloadUrl: "./assets/audio/memorias-free-download.mp3",
       youtubeId: "fwqhRoAs3UY",
       youtubeUrl: "https://www.youtube.com/watch?v=fwqhRoAs3UY",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-05-17T11:00:00"
     },
@@ -409,7 +409,7 @@ window.ARIKARA = {
       freeDownloadUrl: "./assets/audio/alhambra-vip-free-download.mp3",
       youtubeId: "wW3P3rb-D_o",
       youtubeUrl: "https://www.youtube.com/watch?v=wW3P3rb-D_o",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-05-17T12:00:00"
     },
@@ -427,7 +427,7 @@ window.ARIKARA = {
       freeDownloadUrl: "./assets/audio/kif-kif-free-download.mp3",
       youtubeId: "d-R7yBfSGWc",
       youtubeUrl: "https://www.youtube.com/watch?v=d-R7yBfSGWc",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-05-17T13:00:00"
     },
@@ -445,7 +445,7 @@ window.ARIKARA = {
       freeDownloadUrl: "./assets/audio/rebote-free-download.mp3",
       youtubeId: "Vt9SBy9_x84",
       youtubeUrl: "https://www.youtube.com/watch?v=Vt9SBy9_x84",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-05-17T14:00:00"
     },
@@ -463,7 +463,7 @@ window.ARIKARA = {
       freeDownloadUrl: "./assets/audio/costumbres-free-download.mp3",
       youtubeId: "QqIgejrMNZQ",
       youtubeUrl: "https://www.youtube.com/watch?v=QqIgejrMNZQ",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-05-17T15:00:00"
     },
@@ -481,7 +481,7 @@ window.ARIKARA = {
       freeDownloadUrl: "./assets/audio/granada-free-download.mp3",
       youtubeId: "mVebQTtvro4",
       youtubeUrl: "https://www.youtube.com/watch?v=mVebQTtvro4",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-05-18T16:15:00"
     },
@@ -499,7 +499,7 @@ window.ARIKARA = {
       freeDownloadUrl: "./assets/audio/perdonar-free-download.mp3",
       youtubeId: "HEoYNxnxqcU",
       youtubeUrl: "https://www.youtube.com/watch?v=HEoYNxnxqcU",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-06-01T16:30:00"
     },
@@ -517,7 +517,7 @@ window.ARIKARA = {
       freeDownloadUrl: "./assets/audio/nocturno-free-download.mp3",
       youtubeId: "KxmuIIJMeDE",
       youtubeUrl: "https://www.youtube.com/watch?v=KxmuIIJMeDE",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-06-01T16:40:00"
     },
@@ -535,7 +535,7 @@ window.ARIKARA = {
       freeDownloadUrl: "./assets/audio/playa-de-aguadulce-free-download.mp3",
       youtubeId: "uPJXK3XCcBo",
       youtubeUrl: "https://www.youtube.com/watch?v=uPJXK3XCcBo",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-06-01T16:50:00"
     },
@@ -553,7 +553,7 @@ window.ARIKARA = {
       freeDownloadUrl: "./assets/audio/cupra-raval-free-download.mp3",
       youtubeId: "LEfQgXf8WNQ",
       youtubeUrl: "https://www.youtube.com/watch?v=LEfQgXf8WNQ",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-06-01T17:00:00"
     },
@@ -571,7 +571,7 @@ window.ARIKARA = {
       freeDownloadUrl: "./assets/audio/insomnio-free-download.mp3",
       youtubeId: "Dbr0a9tL2T0",
       youtubeUrl: "https://www.youtube.com/watch?v=Dbr0a9tL2T0",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-06-05T13:30:00"
     },
@@ -589,7 +589,7 @@ window.ARIKARA = {
       freeDownloadUrl: "./assets/audio/chula-free-download.mp3",
       youtubeId: "V2jS5ypF1Fc",
       youtubeUrl: "https://www.youtube.com/watch?v=V2jS5ypF1Fc",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-07-10T19:40:00"
     },
@@ -607,7 +607,7 @@ window.ARIKARA = {
       freeDownloadUrl: "./assets/audio/calmame-free-download.mp3",
       youtubeId: "tuOcVagfiAM",
       youtubeUrl: "https://www.youtube.com/watch?v=tuOcVagfiAM",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-07-10T19:45:00"
     },
@@ -625,7 +625,7 @@ window.ARIKARA = {
       freeDownloadUrl: "./assets/audio/raices-free-download.mp3",
       youtubeId: "gJFWDdKJoII",
       youtubeUrl: "https://www.youtube.com/watch?v=gJFWDdKJoII",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-07-10T19:50:00"
     },
@@ -643,7 +643,7 @@ window.ARIKARA = {
       freeDownloadUrl: "./assets/audio/destino-free-download.mp3",
       youtubeId: "XvjP2H457H0",
       youtubeUrl: "https://www.youtube.com/watch?v=XvjP2H457H0",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-07-10T19:55:00"
     },
@@ -661,7 +661,7 @@ window.ARIKARA = {
       freeDownloadUrl: "./assets/audio/quejios-free-download.mp3",
       youtubeId: "B8fZpZ8zBZg",
       youtubeUrl: "https://www.youtube.com/watch?v=B8fZpZ8zBZg",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-07-10T19:58:00"
     },
@@ -679,7 +679,7 @@ window.ARIKARA = {
       freeDownloadUrl: "./assets/audio/europe-free-download.mp3",
       youtubeId: "Fc1HVyEFOuc",
       youtubeUrl: "https://www.youtube.com/watch?v=Fc1HVyEFOuc",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-07-10T20:00:00"
     },
@@ -697,7 +697,7 @@ window.ARIKARA = {
       freeDownloadUrl: "./assets/audio/fuego-free-download.mp3",
       youtubeId: "Ewtc8jr3t1k",
       youtubeUrl: "https://www.youtube.com/watch?v=Ewtc8jr3t1k",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-07-10T20:05:00"
     },
@@ -715,7 +715,7 @@ window.ARIKARA = {
       freeDownloadUrl: "./assets/audio/nostalgia-free-download.mp3",
       youtubeId: "r_ie16WY2TM",
       youtubeUrl: "https://www.youtube.com/watch?v=r_ie16WY2TM",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-07-10T20:10:00"
     },
@@ -733,7 +733,7 @@ window.ARIKARA = {
       freeDownloadUrl: "./assets/audio/culpable-free-download.mp3",
       youtubeId: "A-WkbWVK-ao",
       youtubeUrl: "https://www.youtube.com/watch?v=A-WkbWVK-ao",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-07-10T20:15:00"
     },
@@ -751,7 +751,7 @@ window.ARIKARA = {
       freeDownloadUrl: "./assets/audio/motores-free-download.mp3",
       youtubeId: "7VgPLoVnomw",
       youtubeUrl: "https://www.youtube.com/watch?v=7VgPLoVnomw",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-07-10T20:20:00"
     },
@@ -769,7 +769,7 @@ window.ARIKARA = {
       freeDownloadUrl: "./assets/audio/soniquete-free-download.mp3",
       youtubeId: "-X8emyjcBys",
       youtubeUrl: "https://www.youtube.com/watch?v=-X8emyjcBys",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-09-11T11:32:00"
     },
@@ -787,7 +787,7 @@ window.ARIKARA = {
       freeDownloadUrl: "./assets/audio/mi-destino-free-download.mp3",
       youtubeId: "RxNtlZtoF8Y",
       youtubeUrl: "https://www.youtube.com/watch?v=RxNtlZtoF8Y",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-09-11T11:36:00"
     },
@@ -805,7 +805,7 @@ window.ARIKARA = {
       freeDownloadUrl: "./assets/audio/ritual-free-download.mp3",
       youtubeId: "pgvyke5Ztc8",
       youtubeUrl: "https://www.youtube.com/watch?v=pgvyke5Ztc8",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-09-11T11:37:00"
     },
@@ -823,7 +823,7 @@ window.ARIKARA = {
       freeDownloadUrl: "./assets/audio/el-sur-free-download.mp3",
       youtubeId: "-HHmwDQhwJM",
       youtubeUrl: "https://www.youtube.com/watch?v=-HHmwDQhwJM",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-09-11T11:38:00"
     },
@@ -841,7 +841,7 @@ window.ARIKARA = {
       freeDownloadUrl: "./assets/audio/red-flag-free-download.mp3",
       youtubeId: "sQQApYdbv3o",
       youtubeUrl: "https://www.youtube.com/watch?v=sQQApYdbv3o",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-09-11T11:39:00"
     },
@@ -859,7 +859,7 @@ window.ARIKARA = {
       freeDownloadUrl: "./assets/audio/acaramelao-free-download.mp3",
       youtubeId: "OHs4ieKa2ig",
       youtubeUrl: "https://www.youtube.com/watch?v=OHs4ieKa2ig",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-09-11T11:41:00"
     },
@@ -877,7 +877,7 @@ window.ARIKARA = {
       freeDownloadUrl: "./assets/audio/dueles-free-download.mp3",
       youtubeId: "hkOMgCB__t8",
       youtubeUrl: "https://www.youtube.com/watch?v=hkOMgCB__t8",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-09-11T11:42:00"
     },
@@ -895,7 +895,7 @@ window.ARIKARA = {
       freeDownloadUrl: "./assets/audio/cartel-free-download.mp3",
       youtubeId: "wO0PwnfdR4I",
       youtubeUrl: "https://www.youtube.com/watch?v=wO0PwnfdR4I",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-09-11T11:43:00"
     },
@@ -913,7 +913,7 @@ window.ARIKARA = {
       freeDownloadUrl: "./assets/audio/alma-gris-free-download.mp3",
       youtubeId: "8sUBBxHQjUA",
       youtubeUrl: "https://www.youtube.com/watch?v=8sUBBxHQjUA",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-09-11T11:43:00"
     },
@@ -931,7 +931,7 @@ window.ARIKARA = {
       freeDownloadUrl: "./assets/audio/mi-tentacion-free-download.mp3",
       youtubeId: "kkKnxg9qO5I",
       youtubeUrl: "https://www.youtube.com/watch?v=kkKnxg9qO5I",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-09-11T14:02:00"
     },
@@ -949,7 +949,7 @@ window.ARIKARA = {
       freeDownloadUrl: "./assets/audio/mon-amour-free-download.mp3",
       youtubeId: "CeLzM0cfL40",
       youtubeUrl: "https://www.youtube.com/watch?v=CeLzM0cfL40",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-09-15T16:17:00"
     },
@@ -967,7 +967,7 @@ window.ARIKARA = {
       freeDownloadUrl: "./assets/audio/no-era-pa-tanto-free-download.mp3",
       youtubeId: "DzRHWmKeyQI",
       youtubeUrl: "https://www.youtube.com/watch?v=DzRHWmKeyQI",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-09-18T20:09:00"
     },
@@ -985,7 +985,7 @@ window.ARIKARA = {
       freeDownloadUrl: "./assets/audio/de-luto-free-download.mp3",
       youtubeId: "QS58q0I-UBE",
       youtubeUrl: "https://www.youtube.com/watch?v=QS58q0I-UBE",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-09-22T17:55:00"
     },
@@ -1003,7 +1003,7 @@ window.ARIKARA = {
       freeDownloadUrl: "./assets/audio/black-ice-free-download.mp3",
       youtubeId: "gTzAEDvzw7E",
       youtubeUrl: "https://www.youtube.com/watch?v=gTzAEDvzw7E",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-09-25T21:21:00"
     },
@@ -1021,7 +1021,7 @@ window.ARIKARA = {
       freeDownloadUrl: "./assets/audio/sin-recibo-free-download.mp3",
       youtubeId: "yRIz4reeDHM",
       youtubeUrl: "https://www.youtube.com/watch?v=yRIz4reeDHM",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-10-05T10:13:00"
     },
@@ -1039,7 +1039,7 @@ window.ARIKARA = {
       freeDownloadUrl: "./assets/audio/montblanc-free-download.mp3",
       youtubeId: "bih_UfMtXG8",
       youtubeUrl: "https://www.youtube.com/watch?v=bih_UfMtXG8",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-10-05T10:14:00"
     },
@@ -1057,7 +1057,7 @@ window.ARIKARA = {
       freeDownloadUrl: "./assets/audio/facetime-free-download.mp3",
       youtubeId: "N-crq8He3F0",
       youtubeUrl: "https://www.youtube.com/watch?v=N-crq8He3F0",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-10-20T19:44:00"
     },
@@ -1075,7 +1075,7 @@ window.ARIKARA = {
       freeDownloadUrl: "./assets/audio/boricua-free-download.mp3",
       youtubeId: "3LnrGum4OaU",
       youtubeUrl: "https://www.youtube.com/watch?v=3LnrGum4OaU",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-10-27T17:49:00"
     },
@@ -1093,7 +1093,7 @@ window.ARIKARA = {
       freeDownloadUrl: "./assets/audio/dentro-de-ti-free-download.mp3",
       youtubeId: "Du2PHdcJy5Q",
       youtubeUrl: "https://www.youtube.com/watch?v=Du2PHdcJy5Q",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-11-03T15:58:00"
     },
@@ -1111,7 +1111,7 @@ window.ARIKARA = {
       freeDownloadUrl: "./assets/audio/si-estoy-contigo-free-download.mp3",
       youtubeId: "YW4A5OcjRe4",
       youtubeUrl: "https://www.youtube.com/watch?v=YW4A5OcjRe4",
-      prices: { basic: 29.99, premium: 79.99, exclusive: 299.99 },
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-11-03T21:35:00"
     }
@@ -1120,24 +1120,24 @@ window.ARIKARA = {
     {
       id: "basic",
       name: "Basic",
-      price: 29.99,
-      priceLabel: "29,99 EUR",
+      price: 19.99,
+      priceLabel: "19,99 €",
       includes: ["MP3", "WAV", "Sin tag", "Licencia comercial"],
       highlight: false
     },
     {
       id: "premium",
       name: "Premium",
-      price: 79.99,
-      priceLabel: "79,99 EUR",
+      price: 59.99,
+      priceLabel: "59,99 €",
       includes: ["MP3", "WAV", "STEMS", "Sin tag", "Licencia comercial"],
       highlight: true
     },
     {
       id: "exclusive",
       name: "Exclusive",
-      price: 299.99,
-      priceLabel: "Desde 299,99 EUR",
+      price: 199,
+      priceLabel: "Desde 199 €",
       includes: ["Exclusividad", "Retirada del beat", "MP3", "WAV", "STEMS", "Licencia comercial"],
       highlight: false,
       disabled: true
@@ -1148,8 +1148,8 @@ window.ARIKARA = {
       id: "mix-mastering",
       slug: "mezcla-mastering",
       name: "Mix & Master",
-      price: 149.99,
-      priceLabel: "Desde 149,99 EUR / canción",
+      price: 79.99,
+      priceLabel: "Desde 79,99 € / canción",
       summary: "Una mezcla y un master para dejar tu canción preparada con un sonido cuidado y coherente.",
       includes: ["Mezcla", "Mastering", "1 archivo WAV"],
       idealFor: "Artistas que ya tienen el tema grabado y quieren rematar su sonido.",
@@ -1159,8 +1159,8 @@ window.ARIKARA = {
       id: "artist-production",
       slug: "produccion-para-artistas",
       name: "Artist Production",
-      price: 249.99,
-      priceLabel: "Desde 249,99 EUR / canción",
+      price: 149.99,
+      priceLabel: "Desde 149,99 € / canción",
       summary: "Acompañamiento de producción para ordenar la idea, trabajar el tema por pistas y cuidar su dirección sonora.",
       includes: ["Arreglos", "Mezcla", "Mastering", "Trabajo por stems/pistas"],
       idealFor: "Artistas que buscan apoyo de producción antes de cerrar una canción.",
@@ -1170,8 +1170,8 @@ window.ARIKARA = {
       id: "full-production",
       slug: "produccion-musical-completa",
       name: "Full Production",
-      price: 399.99,
-      priceLabel: "Desde 399,99 EUR / canción",
+      price: 249.99,
+      priceLabel: "Desde 249,99 € / canción",
       summary: "Un servicio integral para desarrollar la canción desde la producción hasta su mezcla y master final.",
       includes: ["Producción musical", "Arreglos", "Dirección creativa", "Tratamiento vocal", "Mezcla", "Mastering", "Trabajo por stems/pistas"],
       idealFor: "Proyectos que necesitan una producción completa y una dirección sonora unificada.",
