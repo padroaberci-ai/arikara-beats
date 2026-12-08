@@ -1168,6 +1168,24 @@ window.ARIKARA = {
       prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-11-14"
+    },
+    {
+      id: "ab-070",
+      slug: "brujulas-cojas",
+      title: "Lucho RK Type Beat - \"Brújulas Cojas\"",
+      bpm: 95,
+      key: "C major",
+      genre: "Reggaeton",
+      tags: ["typebeat", "luchork", "reggaeton", "instrumental"],
+      moods: ["urbano"],
+      cover: "./assets/covers/brujulas-cojas.jpg",
+      preview: "./assets/audio/brujulas-cojas-preview.mp3",
+      freeDownloadUrl: "./assets/audio/brujulas-cojas-free-download.mp3",
+      youtubeId: "xAdfPVjzv4s",
+      youtubeUrl: "https://www.youtube.com/watch?v=xAdfPVjzv4s",
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
+      status: "available",
+      createdAt: "2026-11-18"
     }
   ],
   licenses: [
