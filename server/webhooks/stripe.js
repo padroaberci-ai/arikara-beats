@@ -46,7 +46,7 @@ export default async function stripeWebhook(req, res) {
     if (event.type === 'checkout.session.completed') {
       const customFields = extractCustomFields(session.custom_fields);
       const order = await getOrderById(orderId);
-      if (!order) {
+      if (!order || order.paymentMethod === 'bank_transfer') {
         console.warn(`[stripe] Pedido no encontrado para session ${session.id}`);
         return res.json({ received: true });
       }
@@ -100,7 +100,7 @@ export default async function stripeWebhook(req, res) {
 
     if (event.type === 'checkout.session.expired') {
       const order = await getOrderById(orderId);
-      if (order && !order.stripe?.eventIds?.includes(event.id) && order.status === 'pending_checkout') {
+      if (order && order.paymentMethod !== 'bank_transfer' && !order.stripe?.eventIds?.includes(event.id) && order.status === 'pending_checkout') {
         await updateOrder(order.id, (currentOrder) => ({
           ...currentOrder,
           status: 'cancelled',

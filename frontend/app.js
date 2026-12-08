@@ -2145,18 +2145,24 @@
     const totalEl = qs('#cartTotal');
     const clearBtn = qs('#clearBtn');
     const checkoutBtn = qs('#checkoutBtn');
-    if(!listEl || !emptyEl || !subtotalEl || !discountEl || !totalEl || !clearBtn || !checkoutBtn) return;
+    const form = qs('#bankCheckoutForm');
+    const receipt = qs('#bankCheckoutReceipt');
+    const errorEl = qs('#checkoutError');
+    if(!listEl || !emptyEl || !subtotalEl || !discountEl || !totalEl || !clearBtn || !checkoutBtn || !form || !receipt || !errorEl) return;
+    let submitting = false;
+    let completed = false;
+    const checkoutRequests = new Map();
 
     const render = () => {
       const cart = Cart.get();
       const pricing = getCartPricing(cart);
-      emptyEl.classList.toggle('hidden', cart.length !== 0);
+      form.classList.toggle('hidden', completed || cart.length === 0);
+      emptyEl.classList.toggle('hidden', completed || cart.length !== 0);
       if(cart.length === 0){
         listEl.innerHTML = '';
         subtotalEl.textContent = '-';
         discountEl.textContent = '-';
         totalEl.textContent = '-';
-        checkoutBtn.textContent = 'Pagar con Stripe';
         return;
       }
 
@@ -2164,7 +2170,7 @@
       subtotalEl.textContent = fmtEUR(pricing.subtotal);
       discountEl.textContent = pricing.discount > 0 ? `- ${fmtEUR(pricing.discount)}` : fmtEUR(0);
       totalEl.textContent = fmtEUR(pricing.total);
-      checkoutBtn.textContent = `Pagar ${fmtEUR(pricing.total)} con Stripe`;
+      checkoutBtn.textContent = 'Comprar por transferencia';
       qsa('[data-remove]', listEl).forEach(btn => btn.addEventListener('click', () => Cart.remove(Number(btn.dataset.remove))));
     };
 
@@ -2173,24 +2179,62 @@
     registerCleanup(() => document.removeEventListener('cart:update', render));
 
     clearBtn.addEventListener('click', () => Cart.clear());
-    checkoutBtn.addEventListener('click', async () => {
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
       const cart = Cart.get();
-      if(cart.length === 0){
-        alert('Tu carrito está vacío.');
-        return;
-      }
+      if(submitting || completed || cart.length === 0 || !form.reportValidity()) return;
+      submitting = true;
+      checkoutBtn.disabled = true;
+      clearBtn.disabled = true;
+      errorEl.textContent = '';
       try{
+        const fields = new FormData(form);
+        const payload = {
+          name: fields.get('name').trim(),
+          email: fields.get('email').trim(),
+          artistName: fields.get('artistName').trim(),
+          instagram: fields.get('instagram').trim(),
+          notes: fields.get('notes').trim(),
+          items: cart.map(({ beatId, slug, license }) => ({ beatId, slug, license }))
+        };
+        const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(payload)));
+        const fingerprint = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('');
+        const storageKey = `arikara_bank_checkout_${fingerprint}`;
+        try {
+          const previous = sessionStorage.getItem(storageKey);
+          if(previous) checkoutRequests.set(fingerprint, previous);
+        } catch {}
+        if(!checkoutRequests.has(fingerprint)){
+          const bytes = crypto.getRandomValues(new Uint8Array(16));
+          checkoutRequests.set(fingerprint, Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join(''));
+          try { sessionStorage.setItem(storageKey, checkoutRequests.get(fingerprint)); } catch {}
+        }
         const pricing = getCartPricing(cart);
         trackEvent('begin_checkout', { total: pricing.total, currency: 'EUR', items: cart.length, source: 'cart' });
-        const res = await withRetry(() => fetch(apiUrl('/api/checkout'), {
+        const res = await withRetry(() => fetchWithTimeout(apiUrl('/api/checkout'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ items: cart })
-        }), 2, 1500);
+          body: JSON.stringify({ ...payload, requestId: checkoutRequests.get(fingerprint) })
+        }, 25000), 1, 1500);
         const data = await res.json();
-        if(data && data.url){
-          saveLastOrderId(data.orderId);
-          window.location.href = data.url;
+        if(res.ok && data?.orderId && data.iban){
+          completed = true;
+          receipt.innerHTML = `
+            <h2 id="bankReceiptTitle">Pedido recibido</h2>
+            <p>Pendiente de transferencia bancaria</p>
+            <p><strong>Beneficiario</strong><br>${esc(data.beneficiary)}</p>
+            <p><strong>IBAN</strong><br>${esc(data.iban)}</p>
+            ${data.bic ? `<p><strong>BIC/SWIFT</strong><br>${esc(data.bic)}</p>` : ''}
+            <p><strong>Importe exacto</strong><br>${fmtEUR(data.total)}</p>
+            <p><strong>Concepto obligatorio</strong><br>${esc(data.orderId)}</p>
+            <p>Si tu banco te da la opción, elige transferencia inmediata.</p>
+            <p>${data.emailSent ? 'Te hemos enviado las instrucciones por correo.' : 'Guarda estas instrucciones. El correo de confirmación no se ha podido enviar.'}</p>
+            <p>Puedes enviar el justificante de tu banco a <a href="mailto:arikarabeats@gmail.com">arikarabeats@gmail.com</a>. Enviaremos el material cuando comprobemos el abono.</p>`;
+          receipt.classList.remove('hidden');
+          if(JSON.stringify(Cart.get()) === JSON.stringify(cart)) Cart.clear();
+          try { sessionStorage.removeItem(storageKey); } catch {}
+          render();
+          receipt.focus();
           return;
         }
         if(data?.error === 'Uno de los beats del carrito ya no existe.' || data?.error === 'Carrito inválido'){
@@ -2198,10 +2242,13 @@
           document.dispatchEvent(new Event('cart:update'));
           return;
         }
-        alert(data?.error || 'No se pudo iniciar el pago.');
+        errorEl.textContent = data?.error || 'No se pudo registrar el pedido.';
       }catch(err){
-        console.error(err);
-        alert('Error conectando con el checkout.');
+        errorEl.textContent = 'No se ha podido conectar. Inténtalo de nuevo desde este formulario.';
+      }finally{
+        submitting = false;
+        checkoutBtn.disabled = false;
+        clearBtn.disabled = false;
       }
     });
   };

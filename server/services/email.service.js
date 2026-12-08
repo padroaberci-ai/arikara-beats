@@ -52,7 +52,7 @@ const escapeHtml = (value) =>
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#039;');
 
-async function sendMail({ to, subject, text, html }) {
+async function sendMail({ to, subject, text, html, replyTo, idempotencyKey }) {
   const config = getResendConfig();
   if (!config) {
     console.warn('[email] transport=resend disabled: falta RESEND_API_KEY o EMAIL_FROM. Se omite el envío de correo.');
@@ -69,7 +69,8 @@ async function sendMail({ to, subject, text, html }) {
     to: [to],
     subject,
     text,
-    html
+    html,
+    ...(replyTo ? { reply_to: replyTo } : {})
   };
 
   for (let attempt = 1; attempt <= 2; attempt += 1) {
@@ -81,7 +82,8 @@ async function sendMail({ to, subject, text, html }) {
         method: 'POST',
         headers: {
           Authorization: `Bearer ${config.apiKey}`,
-          'Content-Type': 'application/json'
+          'Content-Type': 'application/json',
+          ...(idempotencyKey ? { 'Idempotency-Key': idempotencyKey } : {})
         },
         body: JSON.stringify(payload),
         signal: controller.signal
@@ -121,6 +123,40 @@ async function sendMail({ to, subject, text, html }) {
   }
 
   return false;
+}
+
+export async function sendBankTransferOrderNotice(order, details, audience) {
+  const internal = audience === 'internal';
+  const { customer, id, items, total, currency } = order;
+  const lines = [
+    `Referencia / concepto: ${id}`,
+    `Importe: ${formatEUR(total, currency)}`,
+    ...items.map((item) => `${item.beatTitleSnapshot} · ${item.licenseNameSnapshot}`),
+    '',
+    ...(internal ? [
+      `Cliente: ${customer.name} · ${customer.email}`,
+      ...(customer.artistName ? [`Artista: ${customer.artistName}`] : []),
+      ...(customer.instagram ? [`Instagram: ${customer.instagram}`] : []),
+      ...(customer.notes ? [`Nota: ${customer.notes}`] : []),
+      'Pedido pendiente de transferencia. Comprueba el abono antes de enviar el material.'
+    ] : [
+      `Titular: ${details.beneficiary}`,
+      `IBAN: ${details.iban}`,
+      ...(details.bic ? [`BIC/SWIFT: ${details.bic}`] : []),
+      'Haz la transferencia desde tu banco e indica la referencia del pedido en el concepto.',
+      'Si tu banco te da la opción, elige transferencia inmediata.',
+      'Si tienes un justificante de tu banco, puedes enviarlo respondiendo a este correo.',
+      'Recibirás el beat y la licencia por email cuando comprobemos el abono.'
+    ])
+  ];
+  return sendMail({
+    to: internal ? details.contact : customer.email,
+    replyTo: details.contact,
+    subject: `${internal ? 'Nuevo pedido' : 'Pedido recibido'} · Pendiente de transferencia · ${id}`,
+    text: lines.join('\n'),
+    html: lines.filter(Boolean).map((line) => `<p>${escapeHtml(line)}</p>`).join(''),
+    idempotencyKey: `bank-transfer/${id}/${audience}`
+  });
 }
 
 export async function sendInternalSaleNotification(order) {
@@ -210,11 +246,17 @@ export async function sendCustomerOrderConfirmation(order) {
 
   console.log(`[email] transport=resend customer queued → order=${order.id} to=${to}`);
 
-  const subject = `Tu compra en ARIKARA BEATS ha sido recibida · ${order.id}`;
+  const bankTransfer = order.paymentMethod === 'bank_transfer';
+  const subject = bankTransfer
+    ? `Pago confirmado · ${order.id}`
+    : `Tu compra en ARIKARA BEATS ha sido recibida · ${order.id}`;
+  const confirmation = bankTransfer
+    ? 'Hemos comprobado el abono de tu transferencia.'
+    : 'Hemos recibido correctamente tu compra en ARIKARA BEATS.';
   const text = [
     `Hola ${order.customer?.name || ''},`,
     '',
-    'Hemos recibido correctamente tu compra en ARIKARA BEATS.',
+    confirmation,
     'En breve revisaremos el pedido y te enviaremos manualmente a este correo el material correspondiente y la licencia.',
     '',
     'Resumen del pedido:',
@@ -229,9 +271,9 @@ export async function sendCustomerOrderConfirmation(order) {
   ].join('\n');
 
   const html = `
-    <h2>Compra recibida correctamente</h2>
-    <p>Hola ${order.customer?.name || ''},</p>
-    <p>Hemos recibido correctamente tu compra en <strong>ARIKARA BEATS</strong>.</p>
+    <h2>${bankTransfer ? 'Pago confirmado' : 'Compra recibida correctamente'}</h2>
+    <p>Hola ${escapeHtml(order.customer?.name)},</p>
+    <p>${confirmation}</p>
     <p>En breve revisaremos el pedido y te enviaremos manualmente a este correo el material correspondiente y la licencia.</p>
     <h3>Resumen del pedido</h3>
     <ul>${renderItems(order.items)}</ul>
@@ -239,5 +281,11 @@ export async function sendCustomerOrderConfirmation(order) {
     <p>Gracias por confiar en ARIKARA BEATS.</p>
   `;
 
-  return sendMail({ to, subject, text, html });
+  return sendMail({
+    to, subject, text, html,
+    ...(bankTransfer ? {
+      replyTo: order.bankDetails?.contact,
+      idempotencyKey: `bank-transfer/${order.id}/paid`
+    } : {})
+  });
 }

@@ -207,7 +207,7 @@ const licenseHint = (id) => ({
 }[id] || 'Licencia para tu lanzamiento.');
 
 const trustStrip = `<div class="trust-strip" aria-label="Confianza">
-  <span>Pago seguro con Stripe</span>
+  <span>Pago por transferencia bancaria</span>
   <span>Entrega manual por email</span>
   <span>Licencias claras</span>
   <span>Contacto directo</span>
@@ -257,7 +257,7 @@ cleanDir(path.join(frontendDir, 'generos'));
 for (const beat of beats) {
   const parts = titleParts(beat.title);
   const canonical = `${siteUrl}/beats/${beat.slug}/`;
-  const description = `${beat.title}: ${beat.genre}, ${beat.bpm} BPM, ${beat.key}. Escucha preview y compra licencia Basic o Premium con pago seguro Stripe. Entrega manual por email.`;
+  const description = `${beat.title}: ${beat.genre}, ${beat.bpm} BPM, ${beat.key}. Escucha preview y compra licencia Basic o Premium con pago por transferencia bancaria. Entrega manual por email.`;
   const youtubeAction = beat.status === 'available' && beat.youtubeUrl
     ? `<a id="youtubeBtn" class="btn btn--ghost" href="${escapeHtml(beat.youtubeUrl)}" target="_blank" rel="noopener noreferrer">Ver vídeo en YouTube</a>`
     : '';
@@ -324,7 +324,7 @@ ${header('../../')}
       <aside class="card product-buy-card">
         <div class="eyebrow">Compra directa</div>
         <h2>Escucha, elige licencia y añade al carrito</h2>
-        <p class="lead">Licencias Basic, Premium y Exclusive para ${escapeHtml(parts.song)}. Pago seguro con Stripe y entrega manual por email tras confirmar el pedido.</p>
+        <p class="lead">Licencias Basic, Premium y Exclusive para ${escapeHtml(parts.song)}. Pago por transferencia bancaria y entrega manual por email tras confirmar el pedido.</p>
         ${trustStrip}
         <div id="licenseOptions" class="license-grid license-grid--beat" style="margin-top:18px;">${licensePreview()}</div>
         <div class="product-actions"><button id="addToCartBtn" class="btn btn--primary" type="button">Añadir licencia seleccionada</button><a class="btn btn--ghost" href="../../cart.html">Ver carrito</a></div>
@@ -336,7 +336,7 @@ ${header('../../')}
     <div class="container conversion-panel">
       <div class="section-head"><div class="eyebrow">Después de pagar</div><h2>Confirmación clara y entrega manual por email</h2><p>El checkout confirma tu pedido, mostramos el resumen y nuestro equipo envía archivos y licencia al email de compra.</p></div>
       <div class="fulfillment-steps">
-        <article><h3>1. Pago Stripe</h3><p>Compras la licencia elegida con tarjeta de forma segura.</p></article>
+        <article><h3>1. Transferencia bancaria</h3><p>Registra el pedido y usa su referencia como concepto de la transferencia.</p></article>
         <article><h3>2. Pedido confirmado</h3><p>La web muestra estado y resumen real de tu compra.</p></article>
         <article><h3>3. Entrega cuidada</h3><p>Recibes el material por email, preparado manualmente.</p></article>
       </div>
@@ -361,7 +361,7 @@ for (const beat of beats) {
 for (const [artistSlug, group] of artistGroups) {
   const items = latestFirst(group.beats);
   const canonical = `${siteUrl}/type-beats/${artistSlug}/`;
-  const description = `${group.artist} type beats de ARIKARA BEATS: instrumentales urbanas con guitarras españolas, licencias claras y pago seguro Stripe.`;
+  const description = `${group.artist} type beats de ARIKARA BEATS: instrumentales urbanas con guitarras españolas, licencias claras y pago por transferencia bancaria.`;
   write(path.join(frontendDir, 'type-beats', artistSlug, 'index.html'), `<!doctype html>
 <html lang="es">
 ${head({ title: `${group.artist} Type Beats | ARIKARA BEATS`, description, canonical, image: absAsset(items[0]?.cover) })}
@@ -372,7 +372,7 @@ ${header('../../')}
     <div class="container seo-hero seo-hero--conversion">
       <div class="eyebrow">Type beats</div>
       <h1>${escapeHtml(group.artist)} Type Beats con licencias claras</h1>
-      <p class="lead">Escucha previews, entra en el beat exacto y compra la licencia que encaja con tu lanzamiento. Entrega manual por email y pago seguro con Stripe.</p>
+      <p class="lead">Escucha previews, entra en el beat exacto y compra la licencia que encaja con tu lanzamiento. Entrega manual por email y pago por transferencia bancaria.</p>
       ${trustStrip}
       <div class="catalog-shortcuts"><a href="../../index.html#catalogo">Ver catálogo completo</a><a href="../../licencias.html">Comparar Basic, Premium y Exclusive</a>${contactLink('Contacto directo', `${group.artist} type beats`)}</div>
     </div>
@@ -416,7 +416,7 @@ ${header('../../')}
     </div>
   </section>
   <section class="section">
-    <div class="container section-head"><div class="eyebrow">Comprar ${escapeHtml(group.genre)} beats</div><h2>Entra al beat, escucha y elige licencia</h2><p>La venta ocurre en la página del beat: preview, licencia, carrito, Stripe y entrega manual por email.</p></div>
+    <div class="container section-head"><div class="eyebrow">Comprar ${escapeHtml(group.genre)} beats</div><h2>Entra al beat, escucha y elige licencia</h2><p>La venta ocurre en la página del beat: preview, licencia, carrito, transferencia bancaria y entrega manual por email.</p></div>
     <div class="container seo-grid">${items.map((beat) => beatCard(beat)).join('')}</div>
   </section>
 </main>

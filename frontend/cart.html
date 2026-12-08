@@ -14,9 +14,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Spectral:wght@400;500;600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="./style.css?v=20260916-webview1" />
+  <link rel="stylesheet" href="./style.css?v=20261208-transferencia" />
   <script src="./data.js?v=20260916-webview1" defer></script>
-  <script src="./app.js?v=20260916-webview1" defer></script>
+  <script src="./app.js?v=20261208-transferencia" defer></script>
 </head>
 
 <body data-page="cart">
@@ -43,7 +43,7 @@
         <h1>Tu pedido</h1>
         <p class="lead">Beat, licencia, descuento y total final. El material se envía manualmente por email tras confirmar el pago.</p>
         <div class="hero-proof">
-          <span>Stripe checkout</span>
+          <span>Transferencia bancaria</span>
           <span>Descuento automático por pack</span>
           <span>Entrega manual por email</span>
         </div>
@@ -70,16 +70,35 @@
               <div id="cartTotal" class="cart-summary__value cart-summary__value--total">-</div>
             </div>
           </div>
-          <div class="cart-summary__actions">
-            <button id="checkoutBtn" class="btn btn--primary">Pagar con Stripe</button>
-            <button id="clearBtn" class="btn btn--ghost">Vaciar carrito</button>
-          </div>
+          <form id="bankCheckoutForm" class="cart-summary__actions" method="post">
+            <label for="checkoutName">Nombre</label>
+            <input id="checkoutName" class="input" name="name" autocomplete="name" maxlength="120" required />
+            <label for="checkoutEmail">Correo electrónico</label>
+            <input id="checkoutEmail" class="input" name="email" type="email" autocomplete="email" maxlength="254" required />
+            <details>
+              <summary>Datos opcionales del pedido</summary>
+              <div class="cart-summary__actions">
+                <label for="checkoutArtist">Nombre artístico</label>
+                <input id="checkoutArtist" class="input" name="artistName" maxlength="120" />
+                <label for="checkoutInstagram">Instagram</label>
+                <input id="checkoutInstagram" class="input" name="instagram" maxlength="120" />
+                <label for="checkoutNotes">Nota del pedido</label>
+                <textarea id="checkoutNotes" class="input" name="notes" maxlength="500"></textarea>
+              </div>
+            </details>
+            <button id="checkoutBtn" type="submit" class="btn btn--primary">Comprar por transferencia</button>
+            <button id="clearBtn" type="button" class="btn btn--ghost">Vaciar carrito</button>
+            <p id="checkoutError" role="alert"></p>
+            <noscript>Activa JavaScript para registrar el pedido.</noscript>
+          </form>
+          <section id="bankCheckoutReceipt" class="cart-summary__rows hidden" tabindex="-1" aria-labelledby="bankReceiptTitle"></section>
           <p class="cart-summary__note">Al licenciar más de un beat, el segundo y siguientes tienen un 25% de descuento. El material se enviará manualmente por email tras confirmar la compra.</p>
           <div class="cart-trust">
-            <span>Pago procesado con Stripe.</span>
+            <span>Pago por transferencia bancaria.</span>
             <span>Emails de confirmación al finalizar el pedido.</span>
             <span>¿Dudas? Usa contacto directo antes de pagar.</span>
           </div>
+          <p class="cart-summary__note">¿Prefieres pagar por Bizum? <a href="mailto:arikarabeats@gmail.com?subject=Consulta%20sobre%20Bizum">Contacta con nosotros</a> para solicitar las instrucciones de pago.</p>
         </aside>
       </div>
     </section>

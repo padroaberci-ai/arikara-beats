@@ -74,7 +74,7 @@ const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`[ARIKARA] server running on http://localhost:${PORT}`);
   if (!process.env.STRIPE_SECRET_KEY) {
-    console.warn('[ARIKARA] Stripe checkout desactivado: falta STRIPE_SECRET_KEY en .env');
+    console.warn('[ARIKARA] Consulta de operaciones históricas de Stripe sin configurar: falta STRIPE_SECRET_KEY');
   }
   if (!process.env.STRIPE_WEBHOOK_SECRET) {
     console.warn('[ARIKARA] Webhook Stripe en modo espera: falta STRIPE_WEBHOOK_SECRET');

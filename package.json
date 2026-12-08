@@ -6,7 +6,7 @@
     "build": "npm run seo:generate",
     "seo:generate": "node scripts/generate-seo-pages.mjs",
     "free-download:clips": "node scripts/generate-free-download-clips.mjs",
-    "test": "node scripts/validate-frontend.mjs && node scripts/test-free-downloads.mjs",
+    "test": "node scripts/validate-frontend.mjs && node scripts/test-free-downloads.mjs && node scripts/test-bank-transfer.mjs",
     "start": "node server/index.js",
     "dev": "node server/index.js",
     "dev:watch": "node --watch server/index.js"

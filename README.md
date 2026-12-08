@@ -2,190 +2,49 @@
 
 MVP de tienda propia para beats, licencias y servicios premium.
 
-## Stack actual
+## Pedidos por transferencia bancaria
 
-- Frontend: HTML/CSS/JS vanilla en `/Users/abercipadro/ARIKARABEATS-WEB/frontend`
-- Backend: Node + Express en `/Users/abercipadro/ARIKARABEATS-WEB/server`
-- Pago: Stripe Checkout
-- Persistencia Fase 1: JSON local en `/Users/abercipadro/ARIKARABEATS-WEB/server/data/orders.json`
-- Email: SMTP/Nodemailer
+El carrito registra pedidos en EUR como `pending_bank_transfer`. El backend
+valida disponibilidad, precios y descuentos. Basic y Premium pasan por el
+carrito. Exclusive se gestiona por contacto directo.
 
-## Flujo Fase 1
+Al registrar el pedido se muestran los datos bancarios y se envían dos avisos
+por Resend. El cliente puede responder con el justificante a
+`arikarabeats@gmail.com`. Una vez visto el abono en Revolut, el equipo lo
+confirma en `/pedidos-admin.html`, envía manualmente el material y la licencia,
+y registra la entrega. El panel también permite cancelar pedidos pendientes
+y consultar el historial. La API requiere `ORDERS_API_KEY` en la cabecera
+`x-orders-key`. El panel mantiene la clave solo en memoria.
 
-1. El usuario añade beats al carrito.
-2. El frontend llama a `POST /api/checkout`.
-3. El backend valida catálogo, licencias, disponibilidad y precios.
-4. El backend crea un pedido `pending_checkout`.
-5. Se crea una Stripe Checkout Session.
-6. Stripe redirige a `success.html`.
-7. El webhook confirma el pago real.
-8. El pedido pasa a `paid_pending_delivery`.
-9. Se envía:
-   - email interno al equipo
-   - email de confirmación al cliente
-10. La entrega del material sigue siendo manual.
+## Activación en Render y Cloudflare Pages
 
-## Variables de entorno
+1. Antes de desplegar, guarda una copia del `orders.json` de producción y
+   registra el último número ARK emitido, incluidos los pedidos históricos que
+   solo figuren en Stripe. Conserva el release actual como punto de restauración.
+2. Usa una instancia de Render con disco persistente. Copia al disco el
+   `orders.json` existente y configura `ORDERS_DATA_DIR` con su directorio
+   absoluto. La ruta debe pertenecer al disco montado. El checkout comprueba
+   que la variable existe en Render. Verifica el montaje y la persistencia tras
+   reiniciar. Este almacenamiento usa una sola instancia de escritura.
+3. Configura `BANK_TRANSFER_BENEFICIARY`, `BANK_TRANSFER_IBAN`,
+   `BANK_TRANSFER_BIC` y `BANK_TRANSFER_ORDER_FLOOR` en el backend. El último
+   es el mayor número ARK ya emitido, sin el prefijo. Comprueba también
+   `ORDERS_API_KEY`, `RESEND_API_KEY` y `EMAIL_FROM`.
+4. Publica el backend en Render y la carpeta `frontend` en Cloudflare Pages con
+   `npm run build`. Activa ambos en la misma ventana para coordinar el cambio
+   de contrato de `POST /api/checkout`. El dominio de producción ya figura en
+   la lista de CORS. Las vistas previas en otros dominios requieren
+   `CORS_ALLOWED_ORIGINS`.
+5. Si reviertes, conserva el disco y los pedidos por transferencia ya
+   registrados, y gestiónalos manualmente hasta restablecer el nuevo panel.
 
-Copia `.env.example` a `.env` y rellena:
+Stripe conserva el webhook firmado y el retorno de las sesiones históricas.
+Mantén la configuración de Stripe en Render y opera la disputa desde Stripe.
 
-```bash
-cp .env.example .env
-```
+## Pruebas
 
-Variables importantes:
-
-- `PORT`
-- `APP_BASE_URL`
-- `CORS_ALLOWED_ORIGINS`
-- `STRIPE_SECRET_KEY`
-- `STRIPE_PUBLISHABLE_KEY`
-- `STRIPE_WEBHOOK_SECRET`
-- `STRIPE_CURRENCY`
-- `SALES_NOTIFICATION_EMAIL`
-- `ORDERS_API_KEY`
-- `SMTP_HOST`
-- `SMTP_PORT`
-- `SMTP_SECURE`
-- `SMTP_USER`
-- `SMTP_PASS`
-- `EMAIL_FROM`
-
-Compatibilidad temporal:
-
-- si vuestro `.env` antiguo todavía usa `APP_URL`, el backend lo sigue aceptando como fallback de `APP_BASE_URL`
-- si todavía usáis `EMAIL_TO`, también se acepta como fallback de `SALES_NOTIFICATION_EMAIL`
-
-## Frontend y backend en producción
-
-El frontend está pensado para desplegarse en Netlify y el backend en Render.
-
-Configuración actual del frontend:
-
-- en local usa rutas relativas (`localhost`)
-- en producción usa como base de API:
-  - `https://arikara-beats-api.onrender.com`
-
-Configuración actual del backend:
-
-- permite CORS desde:
-  - `https://arikarabeats.com`
-  - `https://www.arikarabeats.com`
-  - `https://arikarabeats.netlify.app`
-  - localhost en desarrollo
-
-### Gmail SMTP
-
-Si vais a usar Gmail:
-
-- `SMTP_HOST=smtp.gmail.com`
-- `SMTP_PORT=587`
-- `SMTP_SECURE=false`
-- `SMTP_USER=arikarabeats@gmail.com`
-- `SMTP_PASS=<app password de Google>`
-
-## Instalar dependencias
-
-```bash
-npm install
-```
-
-## Arrancar localmente
-
-```bash
-npm run dev
-```
-
-La web quedará servida en:
-
-- [http://localhost:3000](http://localhost:3000)
-
-## Probar Stripe Checkout en local
-
-1. Configura `STRIPE_SECRET_KEY` en `.env`
-2. Arranca el servidor con `npm run dev`
-3. Añade productos al carrito
-4. Abre `/cart.html`
-5. Pulsa `Pagar con Stripe`
-
-Tarjeta de prueba típica:
-
-- `4242 4242 4242 4242`
-- fecha futura
-- CVC cualquiera
-
-### Qué funciona ya sin `STRIPE_WEBHOOK_SECRET`
-
-Con `STRIPE_SECRET_KEY` configurada, aunque todavía no exista `STRIPE_WEBHOOK_SECRET`, ya funciona:
-
-- creación de pedidos borrador
-- validación real de carrito
-- creación de Stripe Checkout Session
-- redirección al Checkout alojado por Stripe
-- retorno a `success.html`
-- reconciliación controlada desde `success.html` usando `session_id`
-- actualización del pedido a `paid_pending_delivery` en modo degradado si Stripe confirma que la sesión está pagada
-- vaciado del carrito tras retorno exitoso
-
-Esto permite probar el checkout en modo test sin bloquear el desarrollo.
-
-### Qué queda pendiente hasta añadir `STRIPE_WEBHOOK_SECRET`
-
-Hasta configurar `STRIPE_WEBHOOK_SECRET`, no existe confirmación fuerte asíncrona por webhook firmado.
-Eso implica que:
-
-- la confirmación post-pago depende del retorno del usuario a `success.html`
-- la automatización robusta de emails post-pago queda idealmente delegada al webhook
-- el flujo está operativo, pero en modo degradado/controlado
-
-## Probar webhook en local
-
-Necesitas Stripe CLI:
-
-```bash
-stripe listen --forward-to http://localhost:3000/api/webhook/stripe
-```
-
-Copia el `whsec_...` que devuelva la CLI y colócalo en:
-
-- `STRIPE_WEBHOOK_SECRET`
-
-Mientras no exista esta variable:
-
-- el servidor arranca bien
-- el endpoint webhook no rompe la app
-- pero el webhook queda en modo espera
-
-## Dónde se guardan los pedidos
-
-Archivo:
-
-- `/Users/abercipadro/ARIKARABEATS-WEB/server/data/orders.json`
-
-Estados principales:
-
-- `pending_checkout`
-- `paid_pending_delivery`
-- `delivered`
-- `cancelled`
-- `refunded`
-
-## Consultar pedidos
-
-### Resumen público de éxito
-
-El frontend consulta:
-
-- `GET /api/orders/:orderId/summary?session_id=...`
-
-### Consulta interna simple
-
-Con `ORDERS_API_KEY` configurada:
-
-- `GET /api/orders?key=TU_CLAVE`
-- `GET /api/orders/ARK-000001?key=TU_CLAVE`
-
-Si `ORDERS_API_KEY` no está configurada, en local se permite acceso desde localhost.
+`npm run build` regenera las páginas y `npm test` valida el frontend, descargas
+gratuitas y checkout por transferencia con un archivo temporal y Resend simulado.
 
 ## Fuente canónica del catálogo
 
@@ -205,9 +64,12 @@ La API nunca acepta una ruta del navegador. Resuelve el beat desde `frontend/dat
 
 Las descargas gratuitas no escriben datos en `server/data` ni en ningún JSON. El aviso interno a `arikarabeats@gmail.com`, enviado mediante el transporte Resend ya existente, es el registro del lead. La autorización temporal solo se devuelve tras confirmar ese envío. No se envía ningún correo al usuario: el navegador descarga directamente el MP3 con tag.
 
-`FREE_DOWNLOADS_TOKEN_SECRET` es opcional pero recomendable en Render: define un secreto aleatorio largo para que los enlaces temporales de descarga sigan siendo válidos tras un reinicio del servicio. No se configura en Netlify ni se expone al frontend.
+`FREE_DOWNLOADS_TOKEN_SECRET` es opcional pero recomendable en Render: define un secreto aleatorio largo para que los enlaces temporales de descarga sigan siendo válidos tras un reinicio del servicio. Se configura solo en el backend.
 
-La descarga gratuita no requiere disco persistente. Los pedidos siguen usando `server/data/orders.json`: si el disco del servicio Render no es persistente, se perderán al reiniciar los pedidos locales, sus datos de cliente, items, estados de pago/entrega, referencias Stripe y marcas de notificación. Este repositorio no contiene una configuración de Render ni evidencia de un Persistent Disk, por lo que esa persistencia no está confirmada. Si se habilita uno, debe montarse en la ruta absoluta que usa el proceso desplegado para `server/data`, no en la ruta local de macOS documentada arriba.
+La descarga gratuita no requiere disco persistente. Los pedidos usan
+`orders.json` dentro de `ORDERS_DATA_DIR` en producción. Verifica que esa ruta
+está en el disco persistente de Render para conservar pedidos, datos del
+cliente, artículos, estados, referencias de Stripe y marcas de notificación.
 
 El límite antiabuso se mantiene solo en memoria y conserva hashes efímeros de IP/email durante un máximo de 15 minutos; no se persiste IP ni user agent. Define en el aviso de privacidad validado el plazo de conservación de los eventos y del consentimiento antes de activar la función.
 
@@ -216,5 +78,4 @@ El límite antiabuso se mantiene solo en memoria y conserva hashes efímeros de 
 - `exclusive` sigue fuera del checkout y se gestiona por contacto.
 - Los servicios premium no entran en carrito ni checkout.
 - Si un beat pasa a `status: "sold"`, seguirá visible pero no será comprable.
-- La entrega del material sigue siendo manual en Fase 1.
-- `STRIPE_PUBLISHABLE_KEY` queda preparada para usos futuros con Stripe.js o embebidos, aunque el checkout actual usa redirección directa a la URL de Stripe Checkout.
+- La entrega del material se hace manualmente por email.

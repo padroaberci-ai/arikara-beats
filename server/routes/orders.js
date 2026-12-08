@@ -1,4 +1,6 @@
 import express from 'express';
+import { timingSafeEqual } from 'node:crypto';
+import { sendPendingTransferNotices } from './checkout.js';
 import { getBeatByReference, getLicenseById } from '../services/catalog.service.js';
 import { sendCustomerOrderConfirmation, sendInternalSaleNotification } from '../services/email.service.js';
 import { applyCatalogBundleDiscount, summarizeBundlePricing } from '../services/pricing.service.js';
@@ -34,6 +36,11 @@ const hasAdminAccess = (req) => {
 };
 
 const nowIso = () => new Date().toISOString();
+const hasBankAdminAccess = (req) => {
+  const expected = Buffer.from(process.env.ORDERS_API_KEY || '');
+  const provided = Buffer.from(req.get('x-orders-key') || '');
+  return expected.length > 0 && expected.length === provided.length && timingSafeEqual(expected, provided);
+};
 const orderTotalToCents = (order) => Math.round(Number(order.total || 0) * 100);
 const orderSubtotalToCents = (order) => Math.round(Number(order.subtotal || order.total || 0) * 100);
 const notificationWorkers = new Set();
@@ -314,6 +321,9 @@ async function confirmOrderFromStripeSession({ orderId, sessionId }) {
     }
   }
 
+  if (order.paymentMethod === 'bank_transfer') {
+    return { ok: false, status: 409, error: 'El pedido se gestiona por transferencia bancaria' };
+  }
   if (order.stripe?.checkoutSessionId && order.stripe.checkoutSessionId !== sessionId) {
     console.warn(
       `[orders/confirm] pedido ${order.id} tenía checkoutSessionId=${order.stripe.checkoutSessionId}; reconciliando con ${sessionId}`
@@ -408,7 +418,8 @@ async function confirmOrderFromStripeSession({ orderId, sessionId }) {
 }
 
 router.get('/', async (req, res) => {
-  if (!hasAdminAccess(req)) {
+  res.set('Cache-Control', 'no-store');
+  if (!hasBankAdminAccess(req)) {
     return res.status(401).json({ error: 'No autorizado' });
   }
 
@@ -418,6 +429,9 @@ router.get('/', async (req, res) => {
       id: order.id,
       createdAt: order.createdAt,
       status: order.status,
+      paymentMethod: order.paymentMethod || 'stripe',
+      paymentEmailSent: Boolean(order.notifications?.customerSentAt),
+      pendingEmailsSent: Boolean(order.notifications?.customerPendingSentAt && order.notifications?.internalPendingSentAt),
       customerEmail: order.customer?.email || '',
       total: order.total,
       currency: order.currency,
@@ -427,7 +441,8 @@ router.get('/', async (req, res) => {
 });
 
 router.get('/:orderId', async (req, res) => {
-  if (!hasAdminAccess(req)) {
+  res.set('Cache-Control', 'no-store');
+  if (!hasBankAdminAccess(req)) {
     return res.status(401).json({ error: 'No autorizado' });
   }
 
@@ -438,6 +453,71 @@ router.get('/:orderId', async (req, res) => {
 
   return res.json({ order });
 });
+
+router.post('/:orderId/bank-transfer', async (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  if (!hasBankAdminAccess(req)) return res.status(401).json({ error: 'No autorizado' });
+  const { action } = req.body || {};
+  if (!['confirm', 'cancel', 'delivered', 'retry_pending'].includes(action)) return res.status(400).json({ error: 'Acción inválida' });
+  const transitions = {
+    confirm: ['pending_bank_transfer', 'paid_pending_delivery'],
+    cancel: ['pending_bank_transfer', 'cancelled'],
+    delivered: ['paid_pending_delivery', 'delivered'],
+    retry_pending: ['pending_bank_transfer', 'pending_bank_transfer']
+  };
+  const [from, to] = transitions[action];
+  try {
+    const order = await updateOrder(req.params.orderId, (current) => {
+      if (current.paymentMethod !== 'bank_transfer' || current.status !== from || from === to) return null;
+      return {
+        ...current,
+        status: to,
+        ...(action === 'delivered' ? {
+          items: current.items.map((item) => ({ ...item, fulfillmentStatus: 'delivered' }))
+        } : {}),
+        statusHistory: [...(current.statusHistory || []), { from, to, at: nowIso(), source: 'admin' }]
+      };
+    });
+    if (!order) return res.status(404).json({ error: 'Pedido no encontrado' });
+    if (order.paymentMethod !== 'bank_transfer' || order.status !== to) {
+      return res.status(409).json({ error: 'El estado del pedido no permite esta acción' });
+    }
+
+    if (action === 'confirm' && !order.notifications?.customerSentAt) {
+      await processBankPaymentNotice(order);
+    }
+    if (action === 'retry_pending') {
+      const notified = await sendPendingTransferNotices(order);
+      return res.json({
+        status: notified.status,
+        emailSent: Boolean(notified.notifications?.customerPendingSentAt && notified.notifications?.internalPendingSentAt)
+      });
+    }
+    const updated = await getOrderById(order.id);
+    return res.json({ status: updated.status, emailSent: Boolean(updated.notifications?.customerSentAt) });
+  } catch (error) {
+    console.error('[orders/bank-transfer]', error.message);
+    return res.status(500).json({ error: 'Revisa el estado del pedido antes de volver a intentarlo.' });
+  }
+});
+
+const bankPaymentNotices = new Map();
+async function processBankPaymentNotice(order) {
+  if (!bankPaymentNotices.has(order.id)) {
+    const task = (async () => {
+      const current = await getOrderById(order.id);
+      if (current.notifications?.customerSentAt) return;
+      if (await sendCustomerOrderConfirmation(current)) {
+        await updateOrder(order.id, (latest) => ({
+          ...latest,
+          notifications: { ...latest.notifications, customerSentAt: nowIso() }
+        }));
+      }
+    })().finally(() => bankPaymentNotices.delete(order.id));
+    bankPaymentNotices.set(order.id, task);
+  }
+  await bankPaymentNotices.get(order.id);
+}
 
 router.get('/:orderId/summary', async (req, res) => {
   const sessionId = String(req.query.session_id || '');
@@ -464,7 +544,10 @@ router.get('/:orderId/summary', async (req, res) => {
     return res.status(404).json({ error: 'Pedido no encontrado' });
   }
 
-  const isAdmin = hasAdminAccess(req);
+  if (order.paymentMethod === 'bank_transfer' && !hasBankAdminAccess(req)) {
+    return res.status(403).json({ error: 'No autorizado para ver este resumen' });
+  }
+  const isAdmin = hasBankAdminAccess(req) || (order.paymentMethod !== 'bank_transfer' && hasAdminAccess(req));
   if (!isAdmin && (!sessionId || sessionId !== order.stripe?.checkoutSessionId)) {
     return res.status(403).json({ error: 'No autorizado para ver este resumen' });
   }

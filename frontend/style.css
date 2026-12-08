@@ -431,6 +431,10 @@ h3{ font-size: clamp(1.2rem, 2vw, 1.6rem); }
 .cart-summary__value--accent{ color: var(--accent); }
 .cart-summary__value--total{ font-size: var(--fs-4); font-weight: 800; }
 .cart-summary__actions{ display: grid; gap: 10px; }
+.cart-summary__actions .input{ width: 100%; min-width: 0; }
+#checkoutError:empty{ display: none; }
+#bankCheckoutReceipt{ overflow-wrap: anywhere; }
+#ordersList{ margin-top: 1rem; overflow-wrap: anywhere; }
 .cart-summary__note{
   margin: 0;
   font-size: var(--fs-1);
