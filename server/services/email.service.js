@@ -1,7 +1,9 @@
+import { randomUUID } from 'node:crypto';
+
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const RESEND_API_URL = 'https://api.resend.com/emails';
 const RESEND_TIMEOUT_MS = 8000;
-const FREE_DOWNLOAD_NOTIFICATION_EMAIL = 'arikarabeats@gmail.com';
+const ARIKARA_CONTACT_EMAIL = 'arikarabeats@gmail.com';
 
 const formatEUR = (amount, currency = 'EUR') => {
   try {
@@ -125,6 +127,23 @@ async function sendMail({ to, subject, text, html, replyTo, idempotencyKey }) {
   return false;
 }
 
+export async function sendLicenseInquiry({ beat, license, replyTo, message }) {
+  const lines = [
+    `Beat: ${beat.title}`,
+    `Licencia: ${license.name}`,
+    `Correo: ${replyTo}`,
+    ...(message ? [`Mensaje: ${message}`] : [])
+  ];
+  return sendMail({
+    to: ARIKARA_CONTACT_EMAIL,
+    subject: `Consulta de licencia · ${beat.title}`,
+    replyTo,
+    text: lines.join('\n\n'),
+    html: lines.map((line) => `<p>${escapeHtml(line)}</p>`).join(''),
+    idempotencyKey: `license-inquiry/${randomUUID()}`
+  });
+}
+
 export async function sendBankTransferOrderNotice(order, details, audience) {
   const internal = audience === 'internal';
   const { customer, id, items, total, currency } = order;
@@ -146,6 +165,7 @@ export async function sendBankTransferOrderNotice(order, details, audience) {
       'Haz la transferencia desde tu banco e indica la referencia del pedido en el concepto.',
       'Si tu banco te da la opción, elige transferencia inmediata.',
       'Si tienes un justificante de tu banco, puedes enviarlo respondiendo a este correo.',
+      'Si tienes problemas con la transferencia, responde a este correo y te ayudamos.',
       'Recibirás el beat y la licencia por email cuando comprobemos el abono.'
     ])
   ];
@@ -211,7 +231,7 @@ export async function sendInternalSaleNotification(order) {
 }
 
 export async function sendInternalFreeDownloadNotification(download) {
-  const to = FREE_DOWNLOAD_NOTIFICATION_EMAIL;
+  const to = ARIKARA_CONTACT_EMAIL;
 
   const subject = `[DESCARGA GRATIS] ${download.beatId} · ${download.beatTitleSnapshot}`;
   const text = [

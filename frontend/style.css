@@ -434,6 +434,20 @@ h3{ font-size: clamp(1.2rem, 2vw, 1.6rem); }
 .cart-summary__actions .input{ width: 100%; min-width: 0; }
 #checkoutError:empty{ display: none; }
 #bankCheckoutReceipt{ overflow-wrap: anywhere; }
+.payment-help{ border-inline-start: 2px solid var(--accent); padding-inline-start: 12px; margin-block: 12px; font-size: var(--fs-1); color: var(--muted); }
+.payment-help p{ margin: 0; }
+.payment-help p + p{ margin-top: 4px; }
+.payment-help strong{ color: var(--text); }
+.payment-help a, .payment-help__copy{ color: var(--accent); text-decoration: underline; text-underline-offset: .17em; }
+.payment-help__copy{ background: none; border: 0; padding: 5px 0; margin-inline-start: .5rem; font: inherit; cursor: pointer; }
+.payment-help__status{ overflow-wrap: anywhere; }
+.license-inquiry{ width: min(440px, calc(100% - 24px)); max-height: 85dvh; overflow: auto; margin: auto; color: var(--text); background: #171412; padding: clamp(16px, 5vw, 26px); }
+.license-inquiry::backdrop{ background: rgb(0 0 0 / .72); }
+.license-inquiry form:not([hidden]){ display: grid; gap: 8px; }
+.license-inquiry .input{ width: 100%; min-width: 0; }
+.license-inquiry textarea.input{ min-height: 80px; padding-block: 8px; resize: vertical; }
+.license-inquiry__close{ float: right; }
+.license-inquiry [role="status"]:empty{ display: none; }
 #ordersList{ margin-top: 1rem; overflow-wrap: anywhere; }
 .cart-summary__note{
   margin: 0;

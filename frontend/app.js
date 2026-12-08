@@ -1905,6 +1905,70 @@
     `;
   };
 
+  const openLicenseInquiry = (beat, selected, trigger) => {
+    const subject = `Consulta de licencia - ${beat.title}`;
+    const dialog = document.createElement('dialog');
+    if(typeof dialog.showModal !== 'function'){
+      window.location.href = contactMailto(subject);
+      return;
+    }
+    dialog.className = 'card license-inquiry';
+    dialog.setAttribute('aria-labelledby', 'licenseInquiryTitle');
+    dialog.innerHTML = `
+      <button class="btn btn--ghost btn--sm license-inquiry__close" type="button" aria-label="Cerrar consulta">Cerrar</button>
+      <h2 id="licenseInquiryTitle">Consultar licencia</h2>
+      <p>${esc(beat.title)}</p>
+      <form method="post">
+        <label for="inquiryLicense">Licencia</label>
+        <select id="inquiryLicense" name="licenseId">${state.licenses.map((license) =>
+          `<option value="${esc(license.id)}"${license.id === selected ? ' selected' : ''}>${esc(license.name)}</option>`
+        ).join('')}</select>
+        <label for="inquiryEmail">Tu correo electrónico</label>
+        <input id="inquiryEmail" class="input" type="email" name="email" autocomplete="email" maxlength="254" required />
+        <label for="inquiryMessage">Mensaje (opcional)</label>
+        <textarea id="inquiryMessage" class="input" name="message" maxlength="1000"></textarea>
+        <div hidden><input type="text" name="website" tabindex="-1" autocomplete="off" /></div>
+        <button class="btn btn--primary" type="submit">Enviar consulta</button>
+      </form>
+      <p role="status" tabindex="-1"></p>
+      <a href="${esc(contactMailto(subject))}">Escribir directamente por email</a>`;
+    const form = qs('form', dialog);
+    const feedback = qs('[role="status"]', dialog);
+    const send = qs('[type="submit"]', form);
+    qs('.license-inquiry__close', dialog).addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => {
+      dialog.remove();
+      if(trigger.isConnected) trigger.focus();
+    }, { once: true });
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if(send.disabled) return;
+      send.disabled = true;
+      send.textContent = 'Enviando…';
+      feedback.textContent = '';
+      try {
+        const response = await fetchWithTimeout(apiUrl('/api/license-inquiries'), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ beatId: beat.id, ...Object.fromEntries(new FormData(form)) })
+        }, 80000);
+        const result = await response.json();
+        if(!response.ok || !result.ok) throw new Error(result.error || '');
+        form.hidden = true;
+        feedback.textContent = 'Consulta enviada. Te responderemos por email.';
+        feedback.focus();
+      } catch(error) {
+        feedback.textContent = error.message && error.name === 'Error' ? error.message :
+          'No se pudo enviar la consulta. Inténtalo otra vez o escríbenos directamente.';
+      } finally {
+        send.disabled = false;
+        send.textContent = 'Enviar consulta';
+      }
+    });
+    document.body.append(dialog);
+    dialog.showModal();
+  };
+
   const initBeatPage = () => {
     const urlSlug = new URLSearchParams(window.location.search).get('beat');
     const pathSlug = decodeURIComponent((window.location.pathname.match(/\/beats\/([^/]+)/) || [])[1] || '');
@@ -2054,10 +2118,17 @@
       });
     });
 
+    const inquiryLink = qs('[data-beat-inquiry]');
+    if(inquiryLink && !beatUnavailable){
+      inquiryLink.addEventListener('click', (event) => {
+        event.preventDefault();
+        openLicenseInquiry(beat, selected, inquiryLink);
+      });
+    }
     addBtn.addEventListener('click', () => {
       if(beatUnavailable) return;
       if(selected === 'exclusive'){
-        window.location.href = contactMailto(`Licencia Exclusive - ${beat.title}`);
+        openLicenseInquiry(beat, selected, addBtn);
         return;
       }
       Cart.add({
@@ -2149,6 +2220,20 @@
     const receipt = qs('#bankCheckoutReceipt');
     const errorEl = qs('#checkoutError');
     if(!listEl || !emptyEl || !subtotalEl || !discountEl || !totalEl || !clearBtn || !checkoutBtn || !form || !receipt || !errorEl) return;
+    const supportLinks = qsa('[data-support-link]');
+    qsa('[data-payment-help]').forEach((paymentHelp) => {
+      const copySupport = qs('[data-copy-support]', paymentHelp);
+      copySupport.hidden = false;
+      copySupport.addEventListener('click', async () => {
+        const status = qs('[role="status"]', paymentHelp);
+        try {
+          await navigator.clipboard.writeText(contactEmail());
+          status.textContent = 'Correo copiado.';
+        } catch {
+          status.textContent = contactEmail();
+        }
+      });
+    });
     let submitting = false;
     let completed = false;
     const checkoutRequests = new Map();
@@ -2231,6 +2316,7 @@
             <p>${data.emailSent ? 'Te hemos enviado las instrucciones por correo.' : 'Guarda estas instrucciones. El correo de confirmación no se ha podido enviar.'}</p>
             <p>Puedes enviar el justificante de tu banco a <a href="mailto:arikarabeats@gmail.com">arikarabeats@gmail.com</a>. Enviaremos el material cuando comprobemos el abono.</p>`;
           receipt.classList.remove('hidden');
+          supportLinks.forEach(link => { link.href = contactMailto(`Ayuda con mi compra · ${data.orderId}`); });
           if(JSON.stringify(Cart.get()) === JSON.stringify(cart)) Cart.clear();
           try { sessionStorage.removeItem(storageKey); } catch {}
           render();

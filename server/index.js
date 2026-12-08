@@ -8,6 +8,7 @@ import dotenv from 'dotenv';
 import checkoutRoute from './routes/checkout.js';
 import ordersRoute from './routes/orders.js';
 import freeDownloadsRoute from './routes/free-downloads.js';
+import licenseInquiriesRoute from './routes/license-inquiries.js';
 import stripeWebhook from './webhooks/stripe.js';
 
 dotenv.config();
@@ -56,6 +57,7 @@ app.use(express.json({ limit: '1mb' }));
 app.use('/api/checkout', checkoutRoute);
 app.use('/api/orders', ordersRoute);
 app.use('/api/free-downloads', freeDownloadsRoute);
+app.use('/api/license-inquiries', licenseInquiriesRoute);
 
 /* Healthcheck */
 app.get('/', (_req, res) => {

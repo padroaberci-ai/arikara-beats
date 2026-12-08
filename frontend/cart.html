@@ -14,9 +14,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Spectral:wght@400;500;600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="./style.css?v=20261208-transferencia" />
+  <link rel="stylesheet" href="./style.css?v=20261208-consultas" />
   <script src="./data.js?v=20261208-precios" defer></script>
-  <script src="./app.js?v=20261208-precios" defer></script>
+  <script src="./app.js?v=20261208-consultas" defer></script>
 </head>
 
 <body data-page="cart">
@@ -41,6 +41,14 @@
       <div class="container">
         <div class="eyebrow">Compra segura</div>
         <h1>Tu pedido</h1>
+        <div class="payment-help" data-payment-help>
+          <p><strong>¿Dudas antes de pagar o problemas con la compra?</strong> Te ayudamos por email.
+            <a data-support-link href="mailto:arikarabeats@gmail.com?subject=Ayuda%20con%20mi%20compra">Escribir a soporte</a>
+            <button type="button" class="payment-help__copy" data-copy-support hidden>Copiar correo</button>
+            <span class="payment-help__status" role="status"></span>
+          </p>
+          <p><strong>¿Prefieres pagar por Bizum?</strong> <a href="mailto:arikarabeats@gmail.com?subject=Consulta%20sobre%20Bizum">Contacta con nosotros</a> para solicitar las instrucciones.</p>
+        </div>
         <p class="lead">Beat, licencia, descuento y total final. El material se envía manualmente por email tras confirmar el pago.</p>
         <div class="hero-proof">
           <span>Transferencia bancaria</span>
@@ -96,9 +104,15 @@
           <div class="cart-trust">
             <span>Pago por transferencia bancaria.</span>
             <span>Emails de confirmación al finalizar el pedido.</span>
-            <span>¿Dudas? Usa contacto directo antes de pagar.</span>
           </div>
-          <p class="cart-summary__note">¿Prefieres pagar por Bizum? <a href="mailto:arikarabeats@gmail.com?subject=Consulta%20sobre%20Bizum">Contacta con nosotros</a> para solicitar las instrucciones de pago.</p>
+          <div class="payment-help" data-payment-help>
+            <p><strong>¿Necesitas ayuda con el pago?</strong> Te ayudamos por email.
+              <a data-support-link href="mailto:arikarabeats@gmail.com?subject=Ayuda%20con%20mi%20compra">Escribir a soporte</a>
+              <button type="button" class="payment-help__copy" data-copy-support hidden>Copiar correo</button>
+              <span class="payment-help__status" role="status"></span>
+            </p>
+            <p><strong>¿Prefieres pagar por Bizum?</strong> <a href="mailto:arikarabeats@gmail.com?subject=Consulta%20sobre%20Bizum">Contacta con nosotros</a>.</p>
+          </div>
         </aside>
       </div>
     </section>

@@ -195,9 +195,9 @@ ${robots ? `  <meta name="robots" content="${escapeHtml(robots)}" />` : ''}
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Spectral:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="${prefix}style.css?v=20260916-webview1" />
+  <link rel="stylesheet" href="${prefix}style.css?v=20261208-consultas" />
   <script src="${prefix}data.js?v=20261208-precios" defer></script>
-  <script src="${prefix}app.js?v=20261208-precios" defer></script>
+  <script src="${prefix}app.js?v=20261208-consultas" defer></script>
 </head>`;
 
 const licenseHint = (id) => ({
@@ -328,7 +328,7 @@ ${header('../../')}
         ${trustStrip}
         <div id="licenseOptions" class="license-grid license-grid--beat" style="margin-top:18px;">${licensePreview()}</div>
         <div class="product-actions"><button id="addToCartBtn" class="btn btn--primary" type="button">Añadir licencia seleccionada</button><a class="btn btn--ghost" href="../../cart.html">Ver carrito</a></div>
-        <div class="product-proof"><span>Sin descargas instantáneas confusas.</span><span>El equipo revisa el pago y envía el material correcto.</span><span>Si tienes dudas, ${contactLink('escríbenos antes de comprar', `Consulta ${beat.title}`)}.</span></div>
+        <div class="product-proof"><span>Sin descargas instantáneas confusas.</span><span>El equipo revisa el pago y envía el material correcto.</span>${beat.status === 'available' ? `<span><a data-beat-inquiry href="mailto:arikarabeats@gmail.com?subject=${encodeURIComponent(`Consulta de licencia - ${beat.title}`)}">Consultar por este beat</a></span>` : ''}</div>
       </aside>
     </div>
   </section>
