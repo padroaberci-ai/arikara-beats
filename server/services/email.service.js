@@ -246,17 +246,11 @@ export async function sendCustomerOrderConfirmation(order) {
 
   console.log(`[email] transport=resend customer queued → order=${order.id} to=${to}`);
 
-  const bankTransfer = order.paymentMethod === 'bank_transfer';
-  const subject = bankTransfer
-    ? `Pago confirmado · ${order.id}`
-    : `Tu compra en ARIKARA BEATS ha sido recibida · ${order.id}`;
-  const confirmation = bankTransfer
-    ? 'Hemos comprobado el abono de tu transferencia.'
-    : 'Hemos recibido correctamente tu compra en ARIKARA BEATS.';
+  const subject = `Tu compra en ARIKARA BEATS ha sido recibida · ${order.id}`;
   const text = [
     `Hola ${order.customer?.name || ''},`,
     '',
-    confirmation,
+    'Hemos recibido correctamente tu compra en ARIKARA BEATS.',
     'En breve revisaremos el pedido y te enviaremos manualmente a este correo el material correspondiente y la licencia.',
     '',
     'Resumen del pedido:',
@@ -271,9 +265,9 @@ export async function sendCustomerOrderConfirmation(order) {
   ].join('\n');
 
   const html = `
-    <h2>${bankTransfer ? 'Pago confirmado' : 'Compra recibida correctamente'}</h2>
-    <p>Hola ${escapeHtml(order.customer?.name)},</p>
-    <p>${confirmation}</p>
+    <h2>Compra recibida correctamente</h2>
+    <p>Hola ${order.customer?.name || ''},</p>
+    <p>Hemos recibido correctamente tu compra en <strong>ARIKARA BEATS</strong>.</p>
     <p>En breve revisaremos el pedido y te enviaremos manualmente a este correo el material correspondiente y la licencia.</p>
     <h3>Resumen del pedido</h3>
     <ul>${renderItems(order.items)}</ul>
@@ -281,11 +275,5 @@ export async function sendCustomerOrderConfirmation(order) {
     <p>Gracias por confiar en ARIKARA BEATS.</p>
   `;
 
-  return sendMail({
-    to, subject, text, html,
-    ...(bankTransfer ? {
-      replyTo: order.bankDetails?.contact,
-      idempotencyKey: `bank-transfer/${order.id}/paid`
-    } : {})
-  });
+  return sendMail({ to, subject, text, html });
 }

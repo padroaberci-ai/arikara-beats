@@ -4,39 +4,33 @@ MVP de tienda propia para beats, licencias y servicios premium.
 
 ## Pedidos por transferencia bancaria
 
-El carrito registra pedidos en EUR como `pending_bank_transfer`. El backend
+El carrito registra solicitudes en EUR mediante correo. El backend
 valida disponibilidad, precios y descuentos. Basic y Premium pasan por el
 carrito. Exclusive se gestiona por contacto directo.
 
-Al registrar el pedido se muestran los datos bancarios y se envían dos avisos
-por Resend. El cliente puede responder con el justificante a
-`arikarabeats@gmail.com`. Una vez visto el abono en Revolut, el equipo lo
-confirma en `/pedidos-admin.html`, envía manualmente el material y la licencia,
-y registra la entrega. El panel también permite cancelar pedidos pendientes
-y consultar el historial. La API requiere `ORDERS_API_KEY` en la cabecera
-`x-orders-key`. El panel mantiene la clave solo en memoria.
+Primero Resend acepta el aviso interno a `arikarabeats@gmail.com`. Después
+se envían las instrucciones al cliente y se muestran en pantalla. El
+justificante se puede enviar respondiendo al correo. El equipo concilia la
+referencia y el importe en Revolut y entrega el material desde su correo.
+El historial de transferencias se gestiona en Gmail y Revolut. Las referencias
+nuevas tienen el formato `ARK-T-…` y los reintentos de la misma solicitud
+reutilizan la referencia. Resend deduplica cada aviso durante 24 horas.
 
 ## Activación en Render y Cloudflare Pages
 
-1. Antes de desplegar, guarda una copia del `orders.json` de producción y
-   registra el último número ARK emitido, incluidos los pedidos históricos que
-   solo figuren en Stripe. Conserva el release actual como punto de restauración.
-2. Usa una instancia de Render con disco persistente. Copia al disco el
-   `orders.json` existente y configura `ORDERS_DATA_DIR` con su directorio
-   absoluto. La ruta debe pertenecer al disco montado. El checkout comprueba
-   que la variable existe en Render. Verifica el montaje y la persistencia tras
-   reiniciar. Este almacenamiento usa una sola instancia de escritura.
-3. Configura `BANK_TRANSFER_BENEFICIARY`, `BANK_TRANSFER_IBAN`,
-   `BANK_TRANSFER_BIC` y `BANK_TRANSFER_ORDER_FLOOR` en el backend. El último
-   es el mayor número ARK ya emitido, sin el prefijo. Comprueba también
-   `ORDERS_API_KEY`, `RESEND_API_KEY` y `EMAIL_FROM`.
-4. Publica el backend en Render y la carpeta `frontend` en Cloudflare Pages con
+1. Conserva el despliegue actual como punto de restauración. El checkout
+   nuevo no usa el archivo de pedidos y es compatible con Render Free.
+2. Configura `BANK_TRANSFER_BENEFICIARY`, `BANK_TRANSFER_IBAN` y, si
+   corresponde, `BANK_TRANSFER_BIC` en Render. Comprueba que existen
+   `RESEND_API_KEY` y un remitente `EMAIL_FROM` verificado.
+3. Publica el backend en Render y la carpeta `frontend` en Cloudflare Pages con
    `npm run build`. Activa ambos en la misma ventana para coordinar el cambio
    de contrato de `POST /api/checkout`. El dominio de producción ya figura en
    la lista de CORS. Las vistas previas en otros dominios requieren
    `CORS_ALLOWED_ORIGINS`.
-5. Si reviertes, conserva el disco y los pedidos por transferencia ya
-   registrados, y gestiónalos manualmente hasta restablecer el nuevo panel.
+4. Comprueba que una solicitud controlada llega a ambos buzones y que la
+   referencia coincide con la que muestra el carrito. Si reviertes, sigue
+   gestionando las solicitudes ya registradas desde Gmail.
 
 Stripe conserva el webhook firmado y el retorno de las sesiones históricas.
 Mantén la configuración de Stripe en Render y opera la disputa desde Stripe.
@@ -44,7 +38,7 @@ Mantén la configuración de Stripe en Render y opera la disputa desde Stripe.
 ## Pruebas
 
 `npm run build` regenera las páginas y `npm test` valida el frontend, descargas
-gratuitas y checkout por transferencia con un archivo temporal y Resend simulado.
+gratuitas y checkout por transferencia con Resend simulado.
 
 ## Fuente canónica del catálogo
 
@@ -66,10 +60,9 @@ Las descargas gratuitas no escriben datos en `server/data` ni en ningún JSON. E
 
 `FREE_DOWNLOADS_TOKEN_SECRET` es opcional pero recomendable en Render: define un secreto aleatorio largo para que los enlaces temporales de descarga sigan siendo válidos tras un reinicio del servicio. Se configura solo en el backend.
 
-La descarga gratuita no requiere disco persistente. Los pedidos usan
-`orders.json` dentro de `ORDERS_DATA_DIR` en producción. Verifica que esa ruta
-está en el disco persistente de Render para conservar pedidos, datos del
-cliente, artículos, estados, referencias de Stripe y marcas de notificación.
+Las descargas gratuitas y los nuevos pedidos por transferencia no requieren
+disco persistente. El flujo histórico de Stripe conserva su archivo local y
+sus mecanismos de consulta y reconciliación.
 
 El límite antiabuso se mantiene solo en memoria y conserva hashes efímeros de IP/email durante un máximo de 15 minutos; no se persiste IP ni user agent. Define en el aviso de privacidad validado el plazo de conservación de los eventos y del consentimiento antes de activar la función.
 

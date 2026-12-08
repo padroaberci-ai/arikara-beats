@@ -1,10 +1,12 @@
 import fs from 'fs/promises';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { getStripe, hasStripeSecretKey } from './stripe.service.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const ordersFile = () => path.join(process.env.ORDERS_DATA_DIR || path.join(__dirname, '..', 'data'), 'orders.json');
+const DATA_DIR = path.join(__dirname, '..', 'data');
+const ORDERS_FILE = path.join(DATA_DIR, 'orders.json');
 
 const clone = (value) => JSON.parse(JSON.stringify(value));
 const nowIso = () => new Date().toISOString();
@@ -17,34 +19,30 @@ async function withOrdersLock(task) {
 }
 
 async function ensureOrdersFile() {
-  const file = ordersFile();
-  await fs.mkdir(path.dirname(file), { recursive: true });
+  await fs.mkdir(DATA_DIR, { recursive: true });
   try {
-    await fs.access(file);
-  } catch (error) {
-    if (error.code !== 'ENOENT' || (process.env.RENDER === 'true' && process.env.ORDERS_DATA_DIR)) throw error;
-    await fs.writeFile(file, '[]\n', { encoding: 'utf8', mode: 0o600, flag: 'wx' });
+    await fs.access(ORDERS_FILE);
+  } catch {
+    await fs.writeFile(ORDERS_FILE, '[]\n', 'utf8');
   }
 }
 
 async function readOrdersUnsafe() {
   await ensureOrdersFile();
-  const raw = await fs.readFile(ordersFile(), 'utf8');
-  const parsed = JSON.parse(raw);
-  if (!Array.isArray(parsed)) throw new Error('El archivo de pedidos no contiene un listado válido');
-  return parsed;
+  const raw = await fs.readFile(ORDERS_FILE, 'utf8');
+  const parsed = JSON.parse(raw || '[]');
+  return Array.isArray(parsed) ? parsed : [];
 }
 
 async function writeOrdersUnsafe(orders) {
   await ensureOrdersFile();
-  const file = ordersFile();
-  const tempFile = `${file}.${process.pid}.${Date.now()}.tmp`;
-  await fs.writeFile(tempFile, `${JSON.stringify(orders, null, 2)}\n`, { encoding: 'utf8', mode: 0o600 });
-  await fs.rename(tempFile, file);
+  const tempFile = `${ORDERS_FILE}.${process.pid}.${Date.now()}.tmp`;
+  await fs.writeFile(tempFile, `${JSON.stringify(orders, null, 2)}\n`, 'utf8');
+  await fs.rename(tempFile, ORDERS_FILE);
 }
 
 function extractOrderSequence(orderId) {
-  const match = String(orderId || '').match(/^ARK-(\d{6,})$/);
+  const match = String(orderId || '').match(/^ARK-(\d{6})$/);
   return match ? Number(match[1]) : 0;
 }
 
@@ -52,8 +50,32 @@ function getHighestLocalOrderNumber(orders) {
   return orders.reduce((max, order) => Math.max(max, extractOrderSequence(order.id)), 0);
 }
 
-function nextOrderId(orders) {
-  const last = Math.max(getHighestLocalOrderNumber(orders), Number(process.env.BANK_TRANSFER_ORDER_FLOOR || 0));
+async function getHighestStripeOrderNumber() {
+  if (!hasStripeSecretKey()) {
+    return 0;
+  }
+
+  try {
+    const stripe = getStripe();
+    const sessions = await stripe.checkout.sessions.list({ limit: 100 });
+
+    return sessions.data.reduce((max, session) => {
+      return Math.max(
+        max,
+        extractOrderSequence(session.client_reference_id),
+        extractOrderSequence(session.metadata?.orderId)
+      );
+    }, 0);
+  } catch (error) {
+    console.warn(`[storage] No se pudo consultar Stripe para calcular el siguiente pedido: ${error.message}`);
+    return 0;
+  }
+}
+
+async function nextOrderId(orders) {
+  const localLast = getHighestLocalOrderNumber(orders);
+  const stripeLast = await getHighestStripeOrderNumber();
+  const last = Math.max(localLast, stripeLast);
   return `ARK-${String(last + 1).padStart(6, '0')}`;
 }
 
@@ -64,16 +86,12 @@ export async function readOrders() {
   });
 }
 
-export async function createOrder(payload, { requestId } = {}) {
+export async function createOrder(payload) {
   return withOrdersLock(async () => {
     const orders = await readOrdersUnsafe();
-    const bankTransfer = payload.paymentMethod === 'bank_transfer';
-    const existing = bankTransfer && requestId && orders.find((entry) => entry.bankTransferRequestId === requestId);
-    if (existing) return clone(existing);
     const timestamp = nowIso();
     const order = {
-      id: nextOrderId(orders),
-      ...(bankTransfer ? { bankTransferRequestId: requestId } : {}),
+      id: await nextOrderId(orders),
       createdAt: timestamp,
       updatedAt: timestamp,
       status: 'pending_checkout',

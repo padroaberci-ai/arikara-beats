@@ -2215,7 +2215,7 @@
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ ...payload, requestId: checkoutRequests.get(fingerprint) })
-        }, 25000), 1, 1500);
+        }, 95000), 1, 1500);
         const data = await res.json();
         if(res.ok && data?.orderId && data.iban){
           completed = true;

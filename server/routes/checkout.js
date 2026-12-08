@@ -1,8 +1,7 @@
 import express from 'express';
-import { isAbsolute } from 'node:path';
+import { createHash } from 'node:crypto';
 import { getBeatByReference, getLicenseById, isBeatPurchasable, isLicensePurchasable } from '../services/catalog.service.js';
 import { applyCatalogBundleDiscount } from '../services/pricing.service.js';
-import { createOrder, getOrderById, updateOrder } from '../services/storage.service.js';
 import { sendBankTransferOrderNotice } from '../services/email.service.js';
 
 const router = express.Router();
@@ -30,31 +29,18 @@ function bankDetails() {
   const beneficiary = process.env.BANK_TRANSFER_BENEFICIARY?.trim();
   const iban = process.env.BANK_TRANSFER_IBAN?.replace(/\s/g, '').toUpperCase();
   const bic = process.env.BANK_TRANSFER_BIC?.trim().toUpperCase();
-  const floor = process.env.BANK_TRANSFER_ORDER_FLOOR;
-  if (!beneficiary || !/^ES\d{22}$/.test(iban || '') || !/^\d{1,6}$/.test(floor || '')) return null;
+  if (!beneficiary || !/^ES\d{22}$/.test(iban || '')) return null;
   if (BigInt(iban.slice(4) + '1428' + iban.slice(2, 4)) % 97n !== 1n) return null;
   return { beneficiary, iban: iban.match(/.{1,4}/g).join(' '), bic, contact };
 }
 
-async function notifyPending(order, details) {
-  order = await getOrderById(order.id);
-  if (order.status !== 'pending_bank_transfer') return order;
-  const [internal, customer] = await Promise.all(['internal', 'customer'].map((audience) =>
-    order.notifications?.[`${audience}PendingSentAt`] || sendBankTransferOrderNotice(order, details, audience)
-  ));
-  return updateOrder(order.id, (current) => ({
-    ...current,
-    notifications: {
-      ...current.notifications,
-      internalPendingSentAt: current.notifications?.internalPendingSentAt || (internal ? new Date().toISOString() : ''),
-      customerPendingSentAt: current.notifications?.customerPendingSentAt || (customer ? new Date().toISOString() : '')
-    }
-  }));
-}
-
-export async function sendPendingTransferNotices(order) {
+async function sendPendingTransferNotices(order, details) {
   if (!activeRequests.has(order.id)) {
-    const task = notifyPending(order, order.bankDetails).finally(() => activeRequests.delete(order.id));
+    const task = (async () => {
+      const internalSent = await sendBankTransferOrderNotice(order, details, 'internal');
+      if (!internalSent) return { internalSent, emailSent: false };
+      return { internalSent, emailSent: await sendBankTransferOrderNotice(order, details, 'customer') };
+    })().finally(() => activeRequests.delete(order.id));
     activeRequests.set(order.id, task);
   }
   return activeRequests.get(order.id);
@@ -64,8 +50,7 @@ router.post('/', async (req, res) => {
   try {
     res.set('Cache-Control', 'no-store');
     const details = bankDetails();
-    if (!details || !process.env.RESEND_API_KEY || !process.env.EMAIL_FROM || !process.env.ORDERS_API_KEY ||
-        (process.env.RENDER === 'true' && !isAbsolute(process.env.ORDERS_DATA_DIR || ''))) {
+    if (!details || !process.env.RESEND_API_KEY?.trim() || !process.env.EMAIL_FROM?.trim()) {
       return res.status(503).json({ error: 'La compra por transferencia no está disponible en este momento.' });
     }
     const { items, requestId } = req.body || {};
@@ -146,10 +131,11 @@ router.post('/', async (req, res) => {
     if (orderItems.length === 0) {
       return res.status(400).json({ error: 'Carrito vacío' });
     }
-    const order = await createOrder({
-      status: 'pending_bank_transfer',
-      paymentMethod: 'bank_transfer',
-      bankDetails: details,
+    const digest = createHash('sha256')
+      .update(JSON.stringify({ requestId, customer, items: orderItems, details }))
+      .digest('hex');
+    const order = {
+      id: `ARK-T-${digest.slice(0, 20).toUpperCase()}`,
       customer,
       currency,
       baseSubtotal: orderPricing.baseSubtotal,
@@ -157,15 +143,13 @@ router.post('/', async (req, res) => {
       subtotal: orderPricing.subtotal,
       total: orderPricing.total,
       items: orderItems
-    }, { requestId });
-    if (Object.entries(customer).some(([field, value]) => order.customer[field] !== value) ||
-        JSON.stringify(order.items) !== JSON.stringify(orderItems) || order.status !== 'pending_bank_transfer') {
-      return res.status(409).json({ error: 'Esta solicitud ya corresponde a otro pedido o ya se ha gestionado.' });
+    };
+    const { internalSent, emailSent } = await sendPendingTransferNotices(order, details);
+    if (!internalSent) {
+      return res.status(503).json({ error: 'No se pudo registrar el pedido. Inténtalo otra vez antes de hacer la transferencia.' });
     }
-    const notified = await sendPendingTransferNotices(order);
     return res.json({
-      orderId: order.id, total: order.total, currency, ...order.bankDetails,
-      emailSent: Boolean(notified.notifications?.customerPendingSentAt)
+      orderId: order.id, total: order.total, currency, ...details, emailSent
     });
   } catch (err) {
     console.error('[checkout]', err.message);
