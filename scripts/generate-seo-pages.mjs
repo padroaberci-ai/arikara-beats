@@ -197,7 +197,7 @@ ${robots ? `  <meta name="robots" content="${escapeHtml(robots)}" />` : ''}
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Spectral:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="${prefix}style.css?v=20261208-consultas" />
   <script src="${prefix}data.js?v=20261208-precios" defer></script>
-  <script src="${prefix}app.js?v=20261208-consultas" defer></script>
+  <script src="${prefix}app.js?v=20261208-soporte" defer></script>
 </head>`;
 
 const licenseHint = (id) => ({

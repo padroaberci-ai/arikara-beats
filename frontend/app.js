@@ -2119,6 +2119,7 @@
     });
 
     const inquiryLink = qs('[data-beat-inquiry]');
+    if(inquiryLink) inquiryLink.href = contactMailto(`Consulta de licencia - ${beat.title}`);
     if(inquiryLink && !beatUnavailable){
       inquiryLink.addEventListener('click', (event) => {
         event.preventDefault();
@@ -2221,8 +2222,10 @@
     const errorEl = qs('#checkoutError');
     if(!listEl || !emptyEl || !subtotalEl || !discountEl || !totalEl || !clearBtn || !checkoutBtn || !form || !receipt || !errorEl) return;
     const supportLinks = qsa('[data-support-link]');
+    supportLinks.forEach(link => { link.href = contactMailto('Ayuda con mi compra'); });
     qsa('[data-payment-help]').forEach((paymentHelp) => {
       const copySupport = qs('[data-copy-support]', paymentHelp);
+      qs('[data-bizum-link]', paymentHelp).href = contactMailto('Consulta sobre Bizum');
       copySupport.hidden = false;
       copySupport.addEventListener('click', async () => {
         const status = qs('[role="status"]', paymentHelp);
