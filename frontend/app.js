@@ -1572,19 +1572,30 @@
         const safeIndex = Math.max(0, Math.min(targetIndex, next.length));
         next.splice(safeIndex, 0, beat);
       };
+      const batch = ['soft-damage', 'bazar-040', 'casablanca', 'desvelo', 'polarizado', 'brujulas-cojas', 'static-season'];
+      const batchStart = next.findIndex(beat => batch.includes(beat.slug));
+      if(batchStart >= 0){
+        batch.filter(slug => next.some(beat => beat.slug === slug))
+          .forEach((slug, index) => placeBeat(slug, batchStart + index));
+      }
       placeBeat('grilletes', 1);
+      placeBeat('alma-gris', 4);
       placeBeat('costa-del-sol', 8);
+      placeBeat('soniquete', 11);
+      placeBeat('costumbres', 14);
+      placeBeat('digital-drama', 19);
+      placeBeat('pechera', 24);
       return next;
     };
 
-    const sortBeats = (beats, sort) => {
+    const sortBeats = (beats, sort, curated) => {
       const next = [...beats];
       if(sort === 'price') next.sort((a,b) => (a.prices?.basic ?? 0) - (b.prices?.basic ?? 0));
       else if(sort === 'bpm') next.sort((a,b) => (a.bpm ?? 0) - (b.bpm ?? 0));
       else if(sort === 'az') next.sort((a,b) => String(a.title).localeCompare(String(b.title)));
       else {
         next.sort((a,b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
-        return applyMarketingSlots(next);
+        return curated ? applyMarketingSlots(next) : next;
       }
       return next;
     };
@@ -1705,7 +1716,7 @@
 
       const sorted = parsed.normalized
         ? filtered.sort((a, b) => (a.beat.status === 'available' ? 0 : 1) - (b.beat.status === 'available' ? 0 : 1) || b.score - a.score || new Date(b.beat.createdAt || 0) - new Date(a.beat.createdAt || 0)).map((entry) => entry.beat)
-        : sortBeats(filtered.map((entry) => entry.beat), sort);
+        : sortBeats(filtered.map((entry) => entry.beat), sort, !genre && !excludedSlug && !Number.isFinite(min) && !Number.isFinite(max));
       list.innerHTML = sorted.map(renderRow).join('');
       empty.classList.toggle('hidden', sorted.length !== 0);
       if(resultCount) resultCount.textContent = `${sorted.length} beat${sorted.length === 1 ? '' : 's'}`;

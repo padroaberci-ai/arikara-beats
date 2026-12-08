@@ -2,6 +2,7 @@ window.ARIKARA = {
   genres: [
     "Afro Trap",
     "Afro Trap Dembow",
+    "Afrobeat Reggaeton",
     "Alternative R&B",
     "Bossa Nova Lofi",
     "Boom Bap Rap",
@@ -160,7 +161,7 @@ window.ARIKARA = {
       youtubeId: "04bG8aSeBdg",
       youtubeUrl: "https://www.youtube.com/watch?v=04bG8aSeBdg",
       prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
-      status: "available",
+      status: "sold",
       createdAt: "2026-04-03"
     },
     {
@@ -304,7 +305,7 @@ window.ARIKARA = {
       youtubeId: "4fiUB0u0FM8",
       youtubeUrl: "https://www.youtube.com/watch?v=4fiUB0u0FM8",
       prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
-      status: "available",
+      status: "sold",
       createdAt: "2026-04-22"
     },
     {
@@ -465,7 +466,7 @@ window.ARIKARA = {
       youtubeId: "QqIgejrMNZQ",
       youtubeUrl: "https://www.youtube.com/watch?v=QqIgejrMNZQ",
       prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
-      status: "available",
+      status: "sold",
       createdAt: "2026-05-17T15:00:00"
     },
     {
@@ -771,7 +772,7 @@ window.ARIKARA = {
       youtubeId: "-X8emyjcBys",
       youtubeUrl: "https://www.youtube.com/watch?v=-X8emyjcBys",
       prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
-      status: "available",
+      status: "sold",
       createdAt: "2026-09-11T11:32:00"
     },
     {
@@ -915,7 +916,7 @@ window.ARIKARA = {
       youtubeId: "8sUBBxHQjUA",
       youtubeUrl: "https://www.youtube.com/watch?v=8sUBBxHQjUA",
       prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
-      status: "available",
+      status: "sold",
       createdAt: "2026-09-11T11:43:00"
     },
     {
@@ -1223,6 +1224,24 @@ window.ARIKARA = {
       prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
       status: "available",
       createdAt: "2026-11-27"
+    },
+    {
+      id: "ab-073",
+      slug: "bazar-040",
+      title: "RVFV Type Beat - \"Bazar 040\"",
+      bpm: 100,
+      key: "B minor",
+      genre: "Afrobeat Reggaeton",
+      tags: ["typebeat", "rvfv", "afrobeat", "reggaeton", "instrumental"],
+      moods: ["urbano"],
+      cover: "./assets/covers/bazar-040.jpg",
+      preview: "./assets/audio/bazar-040-preview.mp3",
+      freeDownloadUrl: "./assets/audio/bazar-040-free-download.mp3",
+      youtubeId: "KDKD0OvxtME",
+      youtubeUrl: "https://www.youtube.com/watch?v=KDKD0OvxtME",
+      prices: { basic: 19.99, premium: 59.99, exclusive: 199 },
+      status: "available",
+      createdAt: "2026-12-04"
     }
   ],
   licenses: [
